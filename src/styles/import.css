@@ -1,0 +1,66 @@
+/* Import view: drop a PDF, paste text, or import a JSON Resume file, then review before replacing. */
+
+.import-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.import-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-6) var(--s-4);
+  text-align: center;
+  background: var(--sunk);
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--r-card);
+  cursor: pointer;
+}
+
+.import-drop:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.import-drop.is-over {
+  border-color: var(--ink);
+  background: var(--sunk);
+}
+
+.import-drop p {
+  margin: 0;
+}
+
+.import-drop .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--muted);
+}
+
+.import-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.import-review {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.import-review li {
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-input);
+}
+
+.import-review li p {
+  margin: var(--s-1) 0 0;
+}

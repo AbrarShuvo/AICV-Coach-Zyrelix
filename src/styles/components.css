@@ -1,0 +1,145 @@
+/* Component system: Framer editor controls. Compact, dark, rounded,
+   hairline borders, subtle green focus rings. Heights 36px compact and
+   44px touch. Radius 8px controls, 12px panels, 20px large cards.
+   Labels 13px sans, medium weight, sentence case. Mono only for numbers,
+   the ledger and file names. */
+
+/* ---------- Buttons: 44px default, 36px compact ---------- */
+.btn-sm { min-height: 2.25rem; padding: 0 var(--s-3); font-size: var(--fs-14); }
+.btn-ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--ink); }
+.btn-ghost:hover:not(:disabled) { background: var(--sunk); border-color: transparent; }
+.btn:disabled, .seg-btn:disabled, .design-seg-btn:disabled, .section-tab:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.is-loading { cursor: progress; opacity: 0.85; }
+
+/* ---------- Segmented control (one style) ---------- */
+.seg-btn { min-height: 2.25rem; }
+.segmented .seg-btn[aria-pressed="true"], .segmented .seg-btn[aria-selected="true"] { font-weight: 600; }
+
+/* ---------- Chips (one style) ---------- */
+.chip { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 2rem; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-input); background: var(--surface); color: var(--ink); font: 500 var(--fs-14)/1 var(--font-sans); cursor: pointer; white-space: nowrap; }
+.chip:hover:not(:disabled) { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* ---------- Custom select (not the native look) ---------- */
+.ui-select { appearance: none; -webkit-appearance: none; min-height: 2.25rem; padding: 0 2rem 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-input); background-color: var(--surface); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right 0.6rem center; color: var(--ink); font: 500 var(--fs-14)/1 var(--font-sans); cursor: pointer; max-width: 100%; }
+.ui-select:hover:not(:disabled) { border-color: var(--ink); }
+.ui-select:disabled { opacity: 0.45; cursor: not-allowed; }
+select.ui-select { width: auto; }
+
+/* ---------- Checkbox / switch: ink, never browser purple ---------- */
+input[type="checkbox"] { accent-color: var(--ink); width: 1.1rem; height: 1.1rem; flex: none; cursor: pointer; }
+input[type="checkbox"]:disabled { cursor: not-allowed; opacity: 0.5; }
+input[type="range"] { accent-color: var(--ink); }
+
+/* ---------- Text inputs: one style, 36px compact / 44px default ---------- */
+input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="search"], textarea, select { font: inherit; font-size: var(--fs-16); }
+input[type="text"]:disabled, input[type="email"]:disabled, textarea:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
+input[type="text"]:focus-visible, input[type="email"]:focus-visible, input[type="tel"]:focus-visible, input[type="url"]:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
+
+/* ---------- Labels: 12px sans, medium, sentence case ---------- */
+.field > label, .field-label, .pf-field > span, .pf-field-label, .design-field > legend, .design-field-title { font: 500 var(--fs-12)/1.3 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+
+/* ---------- Section and panel headings inside the app ---------- */
+.panel-title { font-family: var(--font-display); font-size: var(--fs-20); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+/* Panel title: 15px semibold sans. Section titles stay 20px above. */
+.panel-title-sm { font: 600 0.9375rem/1.3 var(--font-sans); letter-spacing: -0.01em; }
+.rail-title { font: 600 0.9375rem/1.3 var(--font-sans); letter-spacing: -0.01em; color: var(--ink); }
+
+/* ---------- Switch: one toggle style (ink, never browser purple) ----------
+   A button with role="switch": the track fills ink when on, the knob
+   slides. Focus ring matches every other control. */
+.ui-switch { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 2.25rem; padding: 0; border: 0; background: transparent; color: var(--ink); font: 500 var(--fs-14)/1.3 var(--font-sans); cursor: pointer; }
+.ui-switch-track { flex: none; width: 2.5rem; height: 1.375rem; border-radius: var(--r-pill); background: var(--sunk); border: 1px solid var(--line-strong); position: relative; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.ui-switch-track::after { content: ""; position: absolute; top: 50%; left: 2px; width: 1rem; height: 1rem; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow); transform: translateY(-50%); transition: transform var(--dur) var(--ease); }
+.ui-switch[aria-checked="true"] .ui-switch-track { background: var(--ink); border-color: var(--ink); }
+.ui-switch[aria-checked="true"] .ui-switch-track::after { transform: translateY(-50%) translateX(1.25rem); }
+.ui-switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: var(--r-input); }
+.ui-switch:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- Document name in the top bar ---------- */
+.doc-name { min-width: 0; width: 14rem; max-width: 32vw; min-height: 2.25rem; padding: 0 var(--s-2); border: 1px solid transparent; border-radius: var(--r-input); background: transparent; color: var(--ink); font: 600 var(--fs-16)/1.2 var(--font-sans); text-overflow: ellipsis; }
+.doc-name:hover { border-color: var(--line-strong); }
+.doc-name:focus-visible { border-color: var(--ink); background: var(--surface); }
+
+/* ---------- Mode switch in the top bar ---------- */
+.mode-switch { flex: none; }
+.mode-switch .seg-btn { min-height: 2.25rem; padding: 0 var(--s-3); }
+
+/* ---------- Zoom control in the preview header ---------- */
+.zoom-control { display: inline-flex; padding: 3px; gap: 2px; background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r-input); flex: none; }
+.zoom-control .seg-btn { min-height: 2rem; padding: 0 var(--s-2); font-size: var(--fs-12); }
+
+/* ---------- Left rail ---------- */
+.app-rail { min-width: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.rail-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.rail-card > h2, .rail-card > h3 { margin: 0; }
+
+/* ---------- Drop zone (photo / cover upload) ---------- */
+.drop-zone { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); padding: var(--s-5) var(--s-4); border: 1.5px dashed var(--line-strong); border-radius: var(--r-panel); background: var(--sunk); color: var(--muted); text-align: center; cursor: pointer; transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.drop-zone:hover { border-color: var(--ink); }
+.drop-zone.is-over { border-color: var(--ink); background: var(--sunk); }
+.drop-zone .icon { width: 1.5rem; height: 1.5rem; color: var(--muted); }
+.drop-zone p { margin: 0; font-size: var(--fs-14); color: var(--ink); max-width: none; }
+.drop-zone small { font-size: var(--fs-12); color: var(--muted); }
+
+/* ---------- Project cards (portfolio) ---------- */
+.project-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.project-card { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 4.5rem; padding: var(--s-2); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+.project-card:hover { border-color: var(--ink); }
+.project-card.is-open { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.project-card.is-dragging { opacity: 0.4; }
+.project-card.drop-before { border-top: 2px solid var(--ink); }
+.project-card.drop-after { border-bottom: 2px solid var(--ink); }
+.project-thumb { width: 3.5rem; height: 3.5rem; flex: none; border-radius: var(--r-input); object-fit: cover; background: var(--sunk); border: 1px solid var(--line); }
+.project-thumb.is-empty { display: grid; place-items: center; color: var(--muted); }
+.project-thumb.is-empty .icon { width: 1.25rem; height: 1.25rem; }
+.project-card-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.project-card-text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-16); font-weight: 600; }
+.project-card-text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-14); color: var(--muted); }
+
+/* ---------- Crop dialog ---------- */
+.crop-dialog { border: 1px solid var(--line-strong); border-radius: var(--r-panel); background: var(--surface); color: var(--ink); padding: var(--s-5); width: min(26rem, calc(100vw - 2rem)); box-shadow: var(--shadow-lg); }
+.crop-dialog::backdrop { background: var(--scrim); }
+.crop-dialog h2 { margin: 0 0 var(--s-3); font-family: var(--font-display); font-size: var(--fs-20); }
+.crop-dialog .pf-crop-img { width: 12rem; height: 12rem; }
+
+/* ---------- Design properties panel ----------
+   Docked to the right of the canvas on wide screens (a real properties
+   panel, not an overlay); slides over the canvas below 1440px; becomes a
+   bottom sheet on mobile. */
+.design-drawer { position: absolute; top: 0; right: 0; bottom: 0; z-index: 50; width: min(22rem, 92%); display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); animation: drawer-in var(--dur) var(--ease); overflow-y: auto; overflow-x: hidden; }
+@media (min-width: 1680px) {
+  /* Docked properties panel on very wide screens only: at 1440px four
+     columns (240 rail + 560 centre + 304 panel + gaps) leave the preview
+     ~220px wide and the preview header collides with the zoom control.
+     Below 1680px the drawer slides over the canvas instead. */
+  .workspace.has-props { grid-template-columns: 15rem minmax(0, 35rem) minmax(0, 1fr) 19rem; }
+  .workspace.has-props .design-drawer { position: static; width: auto; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: none; animation: none; max-height: calc(100vh - 5rem); }
+}
+@media (max-width: 899px) {
+  /* Bottom sheet on mobile: anchored to the viewport bottom, rounded top. */
+  .design-drawer { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 78vh; border-left: 0; border-top: 1px solid var(--line-strong); border-radius: var(--r-card) var(--r-card) 0 0; animation: sheet-up var(--dur) var(--ease); }
+}
+.design-drawer[hidden] { display: none; }
+.design-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.design-drawer-head h2 { margin: 0; }
+.design-drawer .design-panel { border: 0; padding: var(--s-4); }
+.design-drawer .design-panel > h2 { display: none; }
+
+/* ---------- Mobile bottom tab bar (Edit / Preview / Design) ---------- */
+.bottom-tabs { display: none; }
+
+/* ---------- Mobile section dropdown ---------- */
+.section-select-wrap { display: none; }
+
+@media (max-width: 899px) {
+  .bottom-tabs { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: var(--s-1) var(--s-3) calc(var(--s-1) + env(safe-area-inset-bottom, 0px)); gap: var(--s-1); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line-strong); }
+  /* The CV editor's tab bar also carries .slider-host (motion.css sets it
+     position: relative, which would beat this rule and leave the bar in the
+     page flow at the bottom of the form instead of pinned to the viewport). */
+  .bottom-tabs.slider-host { position: fixed; }
+  .bottom-tabs .seg-btn { flex: 1; min-height: var(--hit); }
+  .section-select-wrap { display: block; }
+  /* Room for the fixed tab bar so it never covers the form or preview. */
+  .editor-main, .pf-view { padding-bottom: 6rem; }
+}

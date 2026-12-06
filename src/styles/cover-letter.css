@@ -1,0 +1,93 @@
+/* Cover letter tab + tailor "where could this honestly go" rows. Tokens only, so both themes work. */
+
+.cover-letter,
+.tailor-fit {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.cover-row {
+  display: flex;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.cover-row .field {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.cover-letter select,
+.cover-letter textarea {
+  min-height: var(--hit);
+}
+
+.cover-actions {
+  display: flex;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cover-letter textarea.cover-text {
+  min-height: 16rem;
+  line-height: 1.6;
+}
+
+.cover-score {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-14);
+}
+
+/* Missing-keyword rows: keyword, "where could this honestly go" button, then the answer. */
+.missing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.missing-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.fit-btn {
+  min-height: var(--hit);
+}
+
+.fit-result {
+  flex-basis: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-input);
+  background: var(--surface);
+  padding: var(--s-3);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.fit-result .old,
+.fit-result .new {
+  margin: 0;
+}
+
+.fit-result .old {
+  color: var(--muted);
+}
+
+.fit-nofit {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--warn-ink);
+}
+
+.fit-actions {
+  display: flex;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  align-items: center;
+}

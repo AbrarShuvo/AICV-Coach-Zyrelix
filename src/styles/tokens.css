@@ -1,0 +1,170 @@
+/* Design tokens: Framer-derived system (see framer-study/STUDY.md).
+   Dark-first: :root IS the dark theme; light is an explicit override.
+   Green = ran locally, gold = left the device (privacy ledger only),
+   clay = needs attention.
+
+   De-slop palette (measured on framer.com, 2026-12-06; law for the SITE
+   UI only; portfolio template palettes are untouched and live in
+   src/portfolio/render*.ts):
+   Dark: page #000000, panels #111111, raised #171717, hover/active
+   #1F1F1F, borders rgba(255,255,255,0.06), text #FFFFFF with body text at
+   60% opacity (effective #999999 on black, 7.36:1) and tertiary text at
+   40% opacity. One accent, emerald #2FD08F (hover #26B87C, text on
+   emerald #062A1C), used only for the primary CTA, success ticks and the
+   active nav item. Gold #E8C77A is used ONLY for privacy-ledger states
+   ("Sent to AI" tag and the [NAME]/[EMAIL]/[PHONE] placeholders).
+   Light: white page #FFFFFF, panels #F5F5F5, raised #FFFFFF, hover/active
+   #F0F0F0, borders rgba(0,0,0,0.06), ink text #000000, emerald #157A52
+   (the deep variant, for contrast on white), gold #7E5E1A (5.99:1 on
+   white, passes AA for small text; do NOT use #7E5E1A on dark).
+   Standing rule (Abrar, 2026-12-02): when the brief and the framer.com
+   measurements disagree, the measured Framer value wins. Buttons are
+   Framer's real 8px radius, not pills; section spacing is Framer's
+   measured 120px top + 120px bottom (--section, unchanged). */
+
+:root {
+  color-scheme: dark;
+
+  /* Canvas + surfaces: black page, #111 panels, #171717 raised,
+     #1F1F1F hover/active (also the sunk wells, which share the hover
+     value in this codebase). */
+  --bg: #000000;
+  --surface: #111111;
+  --sunk: #1F1F1F;
+  --elevated: #171717;
+  --ink: #FFFFFF;
+  /* Body text: white at 60% opacity. Its effective colour on the black
+     canvas is #999999 (7.36:1); scripts/contrast.mjs checks that blend. */
+  --muted: rgb(255 255 255 / 0.6);
+  --faint: rgb(255 255 255 / 0.4);
+  /* Site emerald: bright on dark, deep on light. Text on emerald is ink.
+     Used only for the primary CTA, success ticks and the active nav item. */
+  --brand: #2FD08F;
+  --brand-hover: #26B87C;
+  --brand-deep: #157A52;
+  --on-brand: #062A1C;
+  /* Site gold: privacy-ledger states ONLY ("Sent to AI" tag and the
+     [NAME]/[EMAIL]/[PHONE] placeholders). Dark gold #E8C77A is 12.88:1
+     on black. */
+  --gold: #E8C77A;
+  /* --accent is the user-chosen design accent on the CV paper (preview.ts
+     sets it inline); its fallback is the default ink preset, not mint.
+     Mint (#b9e3c6) is reserved for success moments only. */
+  --accent: #1f2937;
+  --on-accent: #0b2013;
+  --warn: #f0a483;
+  --warn-ink: #f0a483;
+  --warn-bg: #3a2118;
+  --line: rgb(255 255 255 / 0.06);
+  --line-strong: rgb(255 255 255 / 0.06);
+  --hairline: rgb(255 255 255 / 0.06);
+  --proof-bg: #000000;
+  --proof-ink: #FFFFFF;
+  --proof-muted: rgb(255 255 255 / 0.6);
+  --scrim: rgb(0 0 0 / 0.6);
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 36px 57px rgb(0 0 0 / 0.2);
+  --shadow-inset: inset 0 1px 1px rgb(244 241 234 / 0.35);
+
+  /* Grotesk first. Fraunces stays ONLY for CV paper templates
+     (templates.css / the preview); the app UI and landing use Inter. */
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale (Framer-derived, Pass 4 + de-slop): display clamp 36–56px
+     (54px at 1440px, 36px at 390px), section 44, sub 36, body 15, small 13,
+     tiny 12. Display line-height 1.0, tracking -0.04em, weight 500.
+     Section heads 44px/1.1/-0.04em/500, 28px on mobile. Section intros
+     18px/24px/-0.01em, secondary text. Small/card text 15px/20px/-0.005em.
+     Labels/eyebrows 12px/500, normal case, no wide tracking.
+     No type above 64px anywhere on the landing page (--fs-72 caps at 4rem). */
+  --fs-display: clamp(2.25rem, 3.75vw, 3.5rem);
+  --fs-54: 3.375rem;
+  --fs-44: 2.75rem;
+  --fs-42: 2.625rem;
+  --fs-36: 2.25rem;
+  --fs-64: clamp(2.5rem, 5vw, 4rem);
+  --fs-40: clamp(1.75rem, 3.5vw, 2.5rem);
+  --fs-28: clamp(1.375rem, 2.5vw, 1.75rem);
+  --fs-72: clamp(2.75rem, 6vw, 4rem);
+  --fs-48: clamp(2rem, 4vw, 3rem);
+  --fs-32: clamp(1.625rem, 3vw, 2rem);
+  --fs-20: 1.25rem;
+  --fs-18: 1.125rem;
+  --fs-16: 1rem;
+  --fs-14: 0.875rem;
+  --fs-12: 0.75rem;
+  --fs-body: 0.9375rem;
+
+  /* 4px grid */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  /* Framer's measured 120px top + 120px bottom (Pass 4 decision, 2026-12-02:
+     the brief's 160–200px does not match the reference it cites). */
+  --section: 7.5rem;
+
+  /* Framer radii: 8 controls, 12 panels, 18 large cards, pill (the
+     switch track only. Tags, chips and segmented controls are 8px,
+     see base.css .tag / components.css .chip / editor.css .segmented).
+     The CV paper details in templates.css keep their own 20px. */
+  --r-card: 18px;
+  --r-panel: 12px;
+  --r-input: 8px;
+  --r-pill: 999px;
+
+  /* Motion (Prompt 6): one curve, 150-250ms, transform/opacity only. */
+  --ease: cubic-bezier(0.44, 0, 0.56, 1);
+  --dur: 250ms;
+  --dur-fast: 200ms;
+  --hit: 2.75rem;
+}
+
+/* Light theme: a clean light variant of the same system (explicit choice only). */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #F5F5F5;
+  --sunk: #F0F0F0;
+  --elevated: #FFFFFF;
+  --ink: #000000;
+  /* Body text: ink at 60% opacity. Its effective colour on white is
+     #666666 (5.74:1); scripts/contrast.mjs checks that blend. */
+  --muted: rgb(0 0 0 / 0.6);
+  --faint: rgb(0 0 0 / 0.4);
+  --brand: #157A52;
+  /* Deep emerald: the 85% ink darkening of #157A52 (a shade, not a new hue). */
+  --brand-hover: #136A48;
+  --brand-deep: #136A48;
+  --on-brand: #FFFFFF;
+  /* Light gold #7E5E1A: 5.99:1 on white, passes AA for small text. So gold
+     is used the same way as in dark (privacy-ledger states only).
+     Do NOT use #7E5E1A on dark: only 3.22:1 there. */
+  --gold: #7E5E1A;
+  --warn: #b4532a;
+  --warn-ink: #99401f;
+  --warn-bg: #fae9df;
+  --line: rgb(0 0 0 / 0.06);
+  --line-strong: rgb(0 0 0 / 0.06);
+  --hairline: rgb(0 0 0 / 0.06);
+  --proof-bg: #0A0F0D;
+  --proof-ink: #F4F1EA;
+  --proof-muted: rgb(244 241 234 / 0.6);
+  --scrim: rgb(0 0 0 / 0.45);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 24px 48px -12px rgb(0 0 0 / 0.18);
+  --shadow-inset: inset 0 1px 1px rgb(255 255 255 / 0.5);
+}
+
+@media (max-width: 767px) {
+  :root { --section: 4rem; }
+}

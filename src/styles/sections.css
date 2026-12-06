@@ -1,0 +1,149 @@
+/* Section list (src/ui/section-list.ts). Drag handle is CSS dots, not an icon font. */
+
+.section-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+/* ---------- Pass 4 Stage 7 — section-list panel header ----------
+   The list header is a panel header like the others (title left, one small
+   icon button right): the chevron collapses the list body, so the rail
+   stays compact. The button is a 32px .btn-icon (see editor.css). */
+.section-list-head { display: flex; align-items: center; gap: var(--s-2); }
+.section-list-head h2 { flex: 1; min-width: 0; margin: 0; }
+.section-list-head .icon { transition: transform var(--dur) var(--ease); }
+.section-list.is-collapsed .section-list-head .icon { transform: rotate(-90deg); }
+.section-list.is-collapsed .section-list-body { display: none; }
+.section-list-body { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+
+.section-list-hint {
+  margin: 0;
+}
+
+.section-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.section-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  /* Pass 4 Stage 7: compact rows to match the editor controls (coarse
+     pointers get 44px back — see editor.css). The label button is
+     36px tall: the row's vertical padding is 0, so the label — not its
+     18px text — sets the clickable height. */
+  min-height: 2.25rem;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-input);
+  background: var(--surface);
+}
+
+.section-row.is-hidden {
+  opacity: 0.6;
+}
+
+.section-row.is-dragging {
+  opacity: 0.4;
+}
+
+.section-row.drop-before {
+  border-top: 2px solid var(--ink);
+}
+
+.section-row.drop-after {
+  border-bottom: 2px solid var(--ink);
+}
+
+.section-row.is-pinned {
+  background: var(--sunk);
+  flex-wrap: wrap;
+}
+/* The pinned note wraps under the label: on one line it squeezed "Profile"
+   down to "Profil" at the 240px rail width. */
+.section-row.is-pinned .section-row-note {
+  flex: 1 1 100%;
+  padding-left: calc(1rem + var(--s-2));
+}
+
+.drag-handle {
+  width: 1rem;
+  height: 1.25rem;
+  flex: none;
+  cursor: grab;
+  background-image: radial-gradient(circle, var(--muted) 1.2px, transparent 1.3px);
+  background-size: 0.5rem 0.4rem;
+  background-repeat: repeat;
+  background-position: center;
+  touch-action: none;
+}
+
+.drag-handle.is-disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.section-row-label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 var(--fs-14) / 1.3 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+li.is-pinned .section-row-label {
+  cursor: default;
+}
+
+.section-row-note {
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.hidden-tag {
+  flex: none;
+}
+
+/* The up button reuses the down chevron, rotated. */
+.section-move.is-up svg,
+.form-move.is-up svg {
+  transform: rotate(180deg);
+}
+
+/* The open section's row in the rail. */
+.section-row.is-active {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.section-row.is-active .section-row-label {
+  font-weight: 600;
+}
+
+.section-list-add-title {
+  font: 500 var(--fs-12) / 1.3 var(--font-sans);
+  color: var(--muted);
+  margin: var(--s-2) 0 0;
+}
+
+.section-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}

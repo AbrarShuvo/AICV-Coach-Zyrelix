@@ -1,0 +1,501 @@
+/* Landing page. Shares tokens and components with the editor. */
+
+/* ---------- Brand and nav ---------- */
+.brand-btn { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--hit); padding: 0; background: none; border: 0; cursor: pointer; color: var(--ink); text-decoration: none; }
+.wordmark { font: 600 var(--fs-20)/1 var(--font-sans); letter-spacing: -0.02em; color: var(--ink); }
+.mark { width: 1.75rem; height: 1.75rem; flex: none; }
+
+/* Transparent black + blur (Framer-style): the page shows faintly through
+   while the blur keeps the links readable. Hairline border, not strong. */
+.nav { position: sticky; top: 0; z-index: 40; height: 4rem; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.nav-links { display: flex; align-items: center; gap: var(--s-2); }
+.nav-link { display: inline-flex; align-items: center; min-height: var(--hit); padding: 0 var(--s-3); background: none; border: 0; border-radius: var(--r-input); font: 400 var(--fs-14)/1 var(--font-sans); color: color-mix(in srgb, var(--ink) 80%, transparent); text-decoration: none; cursor: pointer; }
+.nav-link:hover { background: var(--sunk); color: var(--ink); }
+/* The scroll spy marks the dropdown for the section in view; emerald is the
+   active accent, and the open dropdown (aria-expanded, set by popover.ts)
+   reads as active too. */
+.nav-link[aria-current="true"] { color: var(--brand); }
+.nav-link[aria-expanded="true"] { background: var(--sunk); color: var(--ink); }
+.nav-mobile { display: none; align-items: center; gap: var(--s-1); }
+.sheet-nav { display: grid; gap: var(--s-2); }
+.sheet-link { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; padding: 0 var(--s-2); border: 0; border-bottom: 1px solid var(--line); background: none; font: 500 var(--fs-20)/1 var(--font-sans); color: var(--ink); text-decoration: none; cursor: pointer; text-align: left; }
+
+@media (max-width: 767px) {
+  .nav-links { display: none; }
+  .nav-mobile { display: flex; }
+}
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--s-5); align-items: start; padding-block: var(--s-8) var(--section); }
+.hero-copy { min-width: 0; display: grid; gap: var(--s-5); justify-items: start; padding-top: var(--s-2); }
+.hero h1 { margin: 0; }
+.h1-line { display: block; color: var(--ink); text-wrap: balance; }
+/* The emphasis is typographic only (italic, ink colour): no background wash
+   and no underline, so nothing paints a slab behind the emphasised word. */
+.em { font-style: italic; font-weight: 400; color: var(--ink); background: none; }
+.lead { font-size: var(--fs-18); line-height: 1.333; letter-spacing: -0.01em; color: var(--muted); max-width: 40ch; margin: 0; }
+.lead.sm { font-size: var(--fs-18); line-height: 1.333; letter-spacing: -0.01em; max-width: 56ch; margin-bottom: var(--s-4); }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+
+@media (max-width: 767px) {
+  .hero { grid-template-columns: 1fr; gap: var(--s-6); padding-block: var(--s-6) var(--section); }
+  .hero-copy { padding-top: 0; }
+}
+
+/* ---------- Sections ---------- */
+.section { padding-block: var(--section); }
+/* Adjacent landing sections share one --section gap instead of stacking
+   two: the previous section's bottom padding already provides the 120px,
+   so a following section drops its top padding. Without this, two stacked
+   120px paddings left a 240px band of empty canvas between sections. */
+#landing-main > section + section { padding-top: 0; }
+/* Alternating bands only in light mode: in dark mode every section stays on
+   the #000000 canvas (pass 3 global rule). */
+:root[data-theme="light"] .section-alt { background: var(--sunk); }
+.section h2 { margin-bottom: var(--s-5); max-width: 22ch; text-wrap: balance; }
+/* Plain small text, not a pill: sample notes are information, not status. */
+.sample-note { margin: 0 0 var(--s-3); font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; color: var(--muted); }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); padding: 0; margin: 0 0 var(--s-2); }
+.chips .tag { margin: 0; }
+
+/* ---------- Proof strip ---------- */
+/* Framer's logo-row treatment: centred, small, muted, lots of space. The
+   values are quiet (28px, not 40px) — the numbers are proof, not a headline. */
+.proof { background: var(--proof-bg); color: var(--proof-ink); padding-block: var(--s-9); }
+.proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-6); }
+.stat { display: grid; gap: var(--s-2); align-content: start; justify-items: center; text-align: center; color: var(--proof-ink); min-width: 0; }
+.stat-button { background: none; border: 0; padding: 0; text-align: center; cursor: pointer; font: inherit; border-radius: var(--r-input); min-width: 0; overflow: visible; }
+.stat-value { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--s-2); font-size: var(--fs-28); line-height: 1; color: var(--proof-ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat-value.mono { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: var(--fs-28); letter-spacing: -0.04em; color: var(--proof-ink); }
+.stat-num { color: var(--proof-ink); min-width: 1ch; }
+.stat-den { color: var(--proof-muted); font-size: var(--fs-20); }
+.stat-word { font: 600 var(--fs-20)/1.1 var(--font-sans); color: var(--proof-ink); }
+.stat-value .icon { width: 1.25rem; height: 1.25rem; align-self: center; color: var(--proof-ink); }
+.stat-label { font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; color: var(--proof-muted); max-width: 30ch; }
+.proof :focus-visible { outline-color: var(--proof-ink); }
+.mini-checks { list-style: none; padding: 0; margin: 0 0 var(--s-3); display: grid; gap: var(--s-2); font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; }
+.mini-checks li { display: flex; align-items: center; gap: var(--s-2); }
+
+@media (max-width: 1100px) {
+  .proof-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .proof-grid { grid-template-columns: 1fr; gap: var(--s-5); }
+}
+
+/* 390px: the stats band stacks with room to spare — "9/9" must never clip. */
+@media (max-width: 480px) {
+  .proof { padding-block: var(--s-8); }
+  .proof-grid { gap: var(--s-4); }
+  .stat-value, .stat-value.mono { font-size: var(--fs-20); }
+  .stat-den { font-size: var(--fs-16); }
+  .stat-word { font-size: var(--fs-16); }
+  .stat-label { max-width: none; }
+}
+
+/* ---------- How it works (pass 4 stage 5): three numbered steps, no boxed
+   cards — the steps sit open on the canvas, Framer-style, each with a
+   small product visual below its title. The number is a tiny muted label. */
+.how-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.how-step { display: grid; gap: var(--s-2); align-content: start; padding: 0; background: none; border: 0; }
+.how-step h3 { margin: 0; }
+.how-step p { margin: 0; }
+.how-step .mini { margin-top: var(--s-2); }
+.step-n { font: 500 var(--fs-12)/1.2 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--muted); }
+.mini { display: grid; gap: var(--s-2); padding: var(--s-3); background: var(--sunk); border-radius: var(--r-input); min-height: 7.5rem; align-content: start; }
+.mini p { font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; margin: 0; }
+.mini .old { color: var(--muted); text-decoration: line-through; }
+.mini .new { color: var(--ink); }
+/* Real job-post snippet in step 1: no fake skeleton bars. */
+.job-snippet p { margin: 0; font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; }
+.job-snippet-title { font-weight: 600; color: var(--ink); }
+.job-snippet mark, .job-post mark { border-radius: 3px; padding: 0 0.2em; font-weight: 600; }
+/* Both job-post containers share the mark treatment: .job-snippet (How step
+   mini) and .job-post (Tailor frame). Without the .job-post selectors the
+   Tailor marks fell back to the browser-default yellow background. */
+.job-snippet mark.kw-found, .job-post mark.kw-found { background: var(--sunk); color: var(--ink); }
+.job-snippet mark.kw-missing, .job-post mark.kw-missing { background: var(--warn-bg); color: var(--warn-ink); }
+.job-snippet-foot { color: var(--muted); }
+.job-snippet-foot .kw-found { color: var(--ink); font-weight: 600; }
+.job-snippet-foot .kw-missing { color: var(--warn-ink); font-weight: 600; }
+.mini-check { display: flex; align-items: center; gap: var(--s-2); color: var(--brand); }
+.mini-check .icon { flex: none; }
+
+@media (max-width: 899px) {
+  .how-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Job match ---------- */
+/* The gauge lives here because the editor's Tailor view uses it too. */
+.gauge { width: min(18rem, 100%); height: auto; }
+.gauge-track { fill: none; stroke: var(--line-strong); stroke-width: 12; stroke-linecap: round; }
+.gauge-zone { fill: none; stroke: var(--line-strong); stroke-width: 12; stroke-linecap: round; opacity: 0.9; }
+.gauge-value { fill: none; stroke: var(--ink); stroke-width: 12; stroke-linecap: round; }
+.gauge-tick { stroke: var(--ink); stroke-width: 2; }
+.gauge-num { font: 600 34px var(--font-sans); font-variant-numeric: tabular-nums; fill: var(--ink); letter-spacing: -0.04em; }
+.gauge-cap { font: 500 9px var(--font-sans); fill: var(--muted); letter-spacing: 0.04em; }
+.kw-group h4 { margin: 0 0 var(--s-2); }
+
+/* ---------- Ledger section ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: var(--r-card); background: var(--surface); }
+.ledger-table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; }
+.ledger-table th { text-align: left; padding: var(--s-3) var(--s-4); background: var(--sunk); font: 500 var(--fs-12)/1.2 var(--font-sans); letter-spacing: 0; color: var(--muted); border-bottom: 1px solid var(--line-strong); }
+.ledger-table td { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--ink); }
+.ledger-table tr:last-child td { border-bottom: 0; }
+.row-toggle { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--hit); padding: 0; background: none; border: 0; cursor: pointer; color: var(--ink); }
+.row-toggle .icon { transition: transform var(--dur) var(--ease); }
+.row-toggle[aria-expanded="true"] .icon { transform: rotate(90deg); }
+.row-static { display: inline-flex; align-items: center; min-height: var(--hit); padding-left: calc(1.1em + var(--s-2)); }
+.detail-row td { background: var(--sunk); }
+.payload { margin: var(--s-2) 0 0; padding: var(--s-3); white-space: pre-wrap; word-break: break-word; font: 400 var(--fs-12)/1.6 var(--font-sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-input); max-height: 18rem; overflow: auto; }
+.payload mark.ph, mark.ph { background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); border-radius: 3px; padding: 0 0.2em; font-weight: 600; }
+
+@media (max-width: 639px) {
+  .ledger-table, .ledger-table tbody { display: block; }
+  .ledger-table thead { display: none; }
+  .ledger-table tr:not(.detail-row) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-3); padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); }
+  .ledger-table tr:not(.detail-row) td { padding: 0; border: 0; min-height: 0; }
+  .ledger-table tr:not(.detail-row) td:first-child { grid-column: 1 / -1; }
+  .ledger-table tr:not(.detail-row) td:last-child { grid-column: 1 / -1; }
+  .ledger-table .detail-row { display: block; }
+  .ledger-table .detail-row td { display: block; padding: var(--s-3) var(--s-4); }
+}
+
+/* ---------- FAQ ---------- */
+.faq-wrap { display: block; max-width: 42rem; margin-inline: auto; }
+.faq-wrap h2 { margin-bottom: var(--s-6); text-align: center; }
+.faq { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 3.5rem; padding: var(--s-3) 0; cursor: pointer; list-style: none; font: 600 var(--fs-20)/1.3 var(--font-sans); color: var(--ink); }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .icon { transition: transform var(--dur) var(--ease); color: var(--muted); }
+.faq-item[open] summary .icon { transform: rotate(180deg); }
+.faq-item p { color: var(--muted); margin: 0 0 var(--s-4); max-width: 62ch; font-size: var(--fs-16); }
+
+/* Tiny muted label above a section headline. The only place gold appears
+   on the landing page was the ledger, so eyebrows are muted now. */
+.eyebrow { margin: 0 0 var(--s-3); font: 500 var(--fs-12)/1.2 var(--font-sans); letter-spacing: 0; color: var(--muted); }
+.faq-wrap .eyebrow, .cta-inner .eyebrow { text-align: center; }
+.cta-inner .eyebrow { margin-bottom: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--line); padding-block: var(--s-7); }
+.footer-grid { display: grid; grid-template-columns: 1fr auto; gap: var(--s-6); align-items: start; }
+.footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; }
+.footer-links a { color: var(--muted); text-decoration-color: var(--line-strong); display: inline-flex; min-height: 2.25rem; align-items: center; }
+.footer-links a:hover { color: var(--ink); }
+.site-footer .footer-note, .site-footer .footer-links { color: var(--muted); }
+.footer-note { font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; }
+
+@media (max-width: 767px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .section h2 { max-width: none; }
+}
+
+/* ---------- Overflow and target-size guards ---------- */
+.landing-view { overflow-x: clip; }
+.footer-links a { min-height: var(--hit); }
+
+/* ---------- Round 6 polish ---------- */
+.stat-value.mono { gap: 0; align-items: baseline; }
+.stat-value { min-height: 1.75rem; }
+.lead.sm + .sample-note, .lead.sm + .muted + .sample-note { margin-top: var(--s-3); }
+.footer-grid { grid-template-columns: 1fr; gap: var(--s-5); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+.site-footer .brand-btn { margin-bottom: var(--s-2); }
+
+/* ---------- Round 2 additions ---------- */
+.footer-link { background: none; border: 0; padding: 0; min-height: var(--hit); display: inline-flex; align-items: center; font: inherit; color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; cursor: pointer; }
+.footer-link:hover { color: var(--ink); }
+.ledger-more { margin-top: var(--s-4); }
+.stat .stat-value { align-items: baseline; }
+
+/* ---------- Prompt 7: Framer-style landing ---------- */
+/* Huge tight-tracked display type on the hero and section heads. */
+.hero h1 { font-size: var(--fs-display); line-height: 1.0; letter-spacing: -0.04em; }
+.section h2 { font-size: var(--fs-44); line-height: 1.1; letter-spacing: -0.04em; }
+.hero-note { font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; color: var(--muted); margin: 0; }
+
+/* Framed live-editor visual: editor chrome + the real CV page, softly lit. */
+.hero-frame { border: 1px solid var(--line-strong); border-radius: var(--r-card); background: var(--surface); box-shadow: 0 36px 57px rgb(0 0 0 / 0.20), inset 0 1px 0 rgb(255 255 255 / 0.08); overflow: hidden; }
+/* Plain 40px title row, title on the left only. No traffic-light dots. */
+.hero-frame-bar { display: flex; align-items: center; height: 2.5rem; padding: 0 var(--s-4); border-bottom: 1px solid var(--line); background: var(--sunk); }
+.frame-title { font-size: var(--fs-14); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A status note on the right of a title row (the ATS "Checking…" line). */
+.frame-note { margin-left: auto; flex: none; }
+
+/* Product dropdown menu (anchored popover; see popover.ts). Hairline border
+   on the landing popovers, matching the nav. */
+.nav-menu { display: grid; min-width: 13rem; padding: var(--s-2); }
+.nav-menu-item { display: flex; align-items: center; min-height: var(--hit); padding: 0 var(--s-3); background: none; border: 0; border-radius: var(--r-input); font: 500 var(--fs-14)/1 var(--font-sans); color: var(--ink); cursor: pointer; text-align: left; }
+.nav-menu-item:hover { background: var(--sunk); }
+.nav-link .icon { width: 0.9rem; height: 0.9rem; }
+.popover { animation: pop-in 150ms var(--ease); border-color: var(--line); }
+.sheet-link-sub { padding-left: var(--s-5); font-size: var(--fs-16); }
+.sheet-link-head { font-weight: 600; }
+
+/* Portfolio template card: a real miniature of the sample site, scaled down like the CV thumbnails — the
+ * page lays out at 1200px inside the iframe and --pf-scale (set by JS from the card width) shrinks it into
+ * the card. The 16rem height is the pre-JS placeholder; fitPfThumb sets the exact scaled slice height. */
+.pf-template-thumb { overflow: hidden; height: 16rem; border: 1px solid var(--line); border-radius: var(--r-input); background: #fff; }
+.pf-template-frame { display: block; width: 1200px; height: 2400px; border: 0; transform: scale(var(--pf-scale, 0.25)); transform-origin: top left; background: #fff; }
+
+/* Footer column groups. */
+.footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; }
+.footer-col h3 { margin: 0 0 var(--s-2); font: 600 var(--fs-14)/1.2 var(--font-sans); color: var(--ink); }
+.footer-col .footer-links { display: grid; gap: 0; }
+@media (max-width: 1100px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Pass 3: Framer-structured rebuild ---------- */
+/* Dark is the default for everyone, every section, top to bottom. Light theme
+   stays via the toggle. One grotesk (Inter Variable) for all UI and landing
+   type. No gradient text, no decorative purple labels, no grey placeholder
+   boxes, no generic chip rows. Motion: 500–700ms ease-out rise on enter,
+   150ms dropdowns, transform/opacity only. */
+
+/* ----- Nav: rich dropdown panels ----- */
+.nav-menu-rich { display: grid; gap: var(--s-1); min-width: 19rem; padding: var(--s-2); }
+.nav-menu-rich-item { display: flex; align-items: flex-start; gap: var(--s-3); padding: var(--s-2) var(--s-3); background: none; border: 0; border-radius: var(--r-input); color: var(--ink); cursor: pointer; text-align: left; text-decoration: none; }
+.nav-menu-rich-item:hover { background: var(--sunk); }
+.nav-menu-rich-icon { flex: none; width: 2rem; height: 2rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--r-input); color: var(--ink); }
+.nav-menu-rich-text { display: grid; gap: 2px; min-width: 0; }
+.nav-menu-rich-title { font: 600 var(--fs-body)/1.333 var(--font-sans); letter-spacing: -0.005em; color: var(--ink); }
+.nav-menu-rich-desc { font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; color: var(--muted); }
+.nav-open { background: var(--sunk); }
+
+/* ----- Hero: single column, left-aligned, full-width demo below ----- */
+.hero-new { display: block; }
+.hero-new .hero-copy { max-width: 56rem; }
+.hero-new .lead { max-width: 52ch; }
+.hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5); }
+.link-like { display: inline-flex; align-items: center; min-height: var(--hit); padding: 0; background: none; border: 0; font: 500 var(--fs-body)/1.3 var(--font-sans); letter-spacing: -0.005em; color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; cursor: pointer; }
+.link-like:hover { color: var(--ink); }
+
+/* Hero demo: section rail + real CV paper + AI panel, 12s scripted loop. */
+.hero-demo { margin-top: var(--s-6); }
+.demo-frame { margin-top: 0; }
+/* The demo reads as a dark design-tool canvas: the white CV page is
+   smaller and centred, with dark gutters on every side — never a white
+   slab filling the frame. The rail and AI panel flank it, re-proportioned
+   around the smaller page. */
+.demo-body { position: relative; display: grid; grid-template-columns: 10rem minmax(0, 1fr) 14rem; background: var(--bg); }
+.demo-rail { border-right: 1px solid var(--line); padding: var(--s-4); background: var(--surface); display: grid; gap: 2px; align-content: start; }
+.demo-rail-item { padding: 0.5rem 0.75rem; border-radius: var(--r-input); font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; color: var(--muted); }
+.demo-rail-item.active { background: var(--sunk); color: var(--ink); font-weight: 600; }
+.demo-paper-wrap { overflow: hidden; position: relative; display: flex; justify-content: center; padding: var(--s-6) var(--s-5); background: var(--bg); }
+/* Dark theme only: a near-black canvas, darker than the panels, so the
+   white page floats on it. Light theme keeps its paper canvas. */
+:root[data-theme="dark"] .demo-paper-wrap { background: #050505; }
+.demo-paper { width: 595px; flex: none; transform: scale(var(--demo-scale, 0.6)); transform-origin: top center; margin: 0; box-shadow: 0 24px 48px rgb(0 0 0 / 0.45); }
+.demo-paper .demo-selected { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.demo-paper .demo-old { text-decoration: line-through; opacity: 0.5; }
+.demo-paper .demo-new { font-weight: 600; border-left: 2px solid var(--ink); padding-left: 0.5rem; }
+/* Visible cursor for the loop: a filled pointer with a dark outline, so it
+   reads on the white page and on the dark canvas alike. It glides between
+   the loop steps (transform only, 600ms); hidden under 640px, where the AI
+   panel is a floating card and the desktop fractions don't apply. */
+.demo-cursor { position: absolute; top: 0; left: 0; z-index: 3; width: 1.5rem; height: 1.5rem; color: var(--ink); pointer-events: none; transition: transform 600ms var(--ease); }
+.demo-cursor .icon { width: 100%; height: 100%; fill: var(--ink); stroke: var(--bg); }
+.demo-ai { border-left: 1px solid var(--line); padding: var(--s-4); background: var(--surface); display: grid; gap: var(--s-3); align-content: start; }
+.demo-ai-label { margin: 0; font: 500 var(--fs-12)/1.2 var(--font-sans); letter-spacing: 0; color: var(--muted); }
+.demo-status { margin: 0; font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; }
+.demo-ledger { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: var(--fs-12); color: var(--muted); }
+.demo-match { border-top: 1px solid var(--line); padding-top: var(--s-3); }
+.demo-score { margin: 0; font: 600 2rem/1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.04em; color: var(--ink); }
+.demo-score-den { font-size: 1.25rem; color: var(--muted); }
+.demo-match p { margin: var(--s-1) 0 0; font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; color: var(--muted); }
+/* The Tailor score lives in the job post now, not the title row: one small
+   ink number, kept visible inside the demo body. */
+.job-score { margin: var(--s-2) 0 0; font: 600 var(--fs-body)/1.4 var(--font-sans); letter-spacing: -0.005em; color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .demo-body { grid-template-columns: minmax(0, 1fr) 14rem; }
+  .demo-rail { display: none; }
+}
+@media (max-width: 767px) {
+  .demo-body { grid-template-columns: 1fr; }
+  .demo-ai { border-left: 0; border-top: 1px solid var(--line); }
+}
+/* Under 640px the frame shows the CV page full width with ONE floating
+   "AI rewrite" card overlapping its bottom edge. The side panels are gone,
+   the AI panel leaves the flow (so no black area is left under the page),
+   and the match + ledger lines hide inside the card — the loop still runs,
+   it just isn't all visible at this width. */
+@media (max-width: 639px) {
+  .demo-body { display: block; }
+  .demo-paper-wrap { padding: 0; }
+  .demo-ai { position: absolute; left: var(--s-3); right: var(--s-3); bottom: var(--s-3); z-index: 2; border: 1px solid var(--line-strong); border-radius: var(--r-panel); box-shadow: var(--shadow-lg); }
+  .demo-ai .demo-match, .demo-ai .demo-ledger { display: none; }
+  .demo-cursor { display: none; }
+}
+
+/* ----- Spotlight: "Your CV, as a website" ----- */
+.spotlight-title { font-size: var(--fs-44); line-height: 1.1; letter-spacing: -0.04em; max-width: 18ch; }
+/* Mobile H2 is 28px, same tracking. This sits after .section h2 and
+   .spotlight-title above, so it wins over their 44px at this width. */
+@media (max-width: 767px) {
+  .section h2, .spotlight-title { font-size: 1.75rem; }
+}
+.spotlight-stage { position: relative; margin-top: var(--s-6); display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: var(--s-4); align-items: start; }
+/* Dark frame chrome (the bar above the site) and a hairline border, not
+   the strong frame border the hero demo uses. */
+.spotlight-frame-wrap { transition: opacity 300ms var(--ease); border-color: var(--line); }
+.spotlight-frame { display: block; width: 100%; height: 37rem; border: 0; background: #fff; transition: opacity 300ms var(--ease); }
+/* The CTA sits below the frame with a real gap — flush against it, the pill
+   touched the frame's bottom edge and hid its corner radius, and read as
+   overlapping the site's own hero buttons (sliced by the frame edge). */
+.spotlight .hero-cta { margin-top: var(--s-5); }
+.spotlight-frame-wrap.spotlight-fading .spotlight-frame { opacity: 0; }
+/* The panel sits BESIDE the frame (the brief), not over it — overlaid it
+   covered the site's own header and clipped its headline. Hairline border;
+   12px labels; ink is the active state (chips and dots alike). */
+.spotlight-panel { position: static; max-width: none; display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow); }
+.spotlight-panel-label { margin: 0; font: 500 var(--fs-12)/1.2 var(--font-sans); letter-spacing: 0; color: var(--muted); }
+.spotlight-panel-label:not(:first-child) { margin-top: var(--s-2); }
+.spotlight-control-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.spotlight-chip { padding: 0.35rem 0.7rem; border-radius: var(--r-input); border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 var(--fs-body)/1.3 var(--font-sans); letter-spacing: -0.005em; cursor: pointer; }
+.spotlight-chip:hover { border-color: var(--faint); }
+.spotlight-chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: transparent; }
+.spotlight-dot { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+.spotlight-dot[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--ink); }
+
+@media (max-width: 1100px) {
+  .spotlight-stage { grid-template-columns: 1fr; }
+  .spotlight-frame { height: 28rem; }
+}
+
+@media (max-width: 767px) {
+  .spotlight-frame { height: 30rem; }
+}
+
+/* ----- Templates gallery: tabs + grid of real thumbnails ----- */
+.gallery-tabs { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-5); }
+.gallery-tab { padding: 0.5rem 1rem; border-radius: var(--r-input); border: 1px solid var(--line-strong); background: transparent; color: var(--muted); font: 500 var(--fs-body)/1.3 var(--font-sans); letter-spacing: -0.005em; cursor: pointer; }
+.gallery-tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: transparent; }
+/* 4 columns (Framer /templates): 8 cards = 2 full rows; CV 4 and Portfolio 4
+   are one full row each, and the 2-column tablet / 1-column mobile counts
+   divide evenly too — no tab ever ends with an orphan card. */
+.templates-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); }
+/* Fixed 4:3 thumbnails, both kinds: the height comes from aspect-ratio, so
+   every card in a row is the same height. The JS fit only sets the scale
+   (fitThumbsFixed / fitPfThumbFixed) — an inline height would override this. */
+.templates-grid .template-thumb, .templates-grid .pf-template-thumb { aspect-ratio: 4 / 3; height: auto; }
+.templates-grid .template-card { padding: 0; cursor: default; transition: transform 600ms var(--ease), border-color 600ms var(--ease), box-shadow 600ms var(--ease); }
+.templates-grid .template-card:hover { transform: translateY(-4px); border-color: var(--faint); box-shadow: var(--shadow); }
+.template-thumb { overflow: hidden; border-bottom: 1px solid var(--line); background: #fff; border-radius: var(--r-card) var(--r-card) 0 0; }
+.template-card-body { padding: var(--s-4); display: grid; gap: var(--s-1); }
+.template-card-body h4 { margin: 0; }
+.template-card-tagrow { display: flex; align-items: center; gap: var(--s-1); }
+.template-card-tag { margin: 0; font: 500 var(--fs-12)/1.2 var(--font-sans); letter-spacing: 0; color: var(--muted); }
+/* Creative warning as a tooltip on the card (native title): a small muted
+   icon, never an orange note on the card. */
+.template-card-warn { flex: none; display: inline-grid; place-items: center; width: 1rem; height: 1rem; padding: 0; background: none; border: 0; color: var(--muted); cursor: help; }
+.template-card-warn .icon { width: 1rem; height: 1rem; }
+.template-card-body p { margin: 0; }
+.template-card-actions { display: flex; gap: var(--s-2); padding: 0 var(--s-4) var(--s-4); margin-top: auto; opacity: 0; transform: translateY(4px); transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+.template-card:hover .template-card-actions, .template-card:focus-within .template-card-actions { opacity: 1; transform: none; }
+.templates-view-all { margin-top: var(--s-5); display: flex; justify-content: center; }
+
+@media (max-width: 1100px) { .templates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .templates-grid { grid-template-columns: 1fr; } }
+@media (hover: none) { .template-card-actions { opacity: 1; transform: none; } }
+
+/* ----- Feature sections: headline left, button right, framed shot below ----- */
+.feature-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); margin-bottom: var(--s-5); }
+.feature-head-copy { min-width: 0; }
+.feature-head h2 { margin: 0 0 var(--s-3); }
+.feature-head-copy p { margin: 0; color: var(--muted); max-width: 62ch; }
+.feature-head .btn { flex: none; }
+.feature-frame { margin-top: 0; }
+.feature-shot { padding: var(--s-5); background: var(--bg); }
+/* Dark canvas in dark theme (Stage 2 hero treatment): the white paper
+   sits smaller and centred, with dark gutters on every side. */
+:root[data-theme="dark"] .feature-shot { background: #050505; }
+/* The shot content is narrower than the frame and centred in it. */
+.tailor-shot, .ats-shot { max-width: 56rem; margin-inline: auto; }
+/* Tailor loop: the keywords light up in reading order. Dimmed until their
+   step, full strength after it — the words stay readable throughout, only
+   the highlight fades in (opacity only). */
+.tailor-loop .kw-step { opacity: 0.35; transition: opacity 300ms var(--ease); }
+.tailor-loop .kw-step.is-on { opacity: 1; }
+/* ATS loop: the read-back lines and the checks fade in as they are "read"
+   — lines in batches, checks one by one. */
+.ats-loop .ats-line, .ats-loop .ats-check { opacity: 0; transition: opacity 300ms var(--ease); }
+.ats-loop .ats-line.is-on, .ats-loop .ats-check.is-on { opacity: 1; }
+/* Ledger loop: the highlight moves between the sample rows; the first
+   row's payload stays open so the redacted text is always visible. The
+   highlight is an instant state change (no transition): a background-color
+   fade here would be a colour animation, and loops are transform/opacity
+   only — the inset ink bar still marks the live row. */
+.ledger-shot .table-wrap { max-width: 56rem; margin-inline: auto; }
+.ledger-loop tr.is-live td { background: var(--sunk); }
+.ledger-loop tr.is-live td:first-child { box-shadow: inset 2px 0 0 var(--ink); }
+/* The gold placeholders in the open payload pulse gently, so the eye
+   lands on what was removed. The pulse is JS-driven (see the loop in
+   landing.ts): it freezes on hover and is static under reduced motion. */
+.tailor-shot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); align-items: start; }
+.job-post { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+.tailor-cv { background: #fffdf8; color: #141a16; border-radius: var(--r-panel); padding: var(--s-4); }
+/* base.css sets p/li colour directly (var(--ink)), which beats inheritance
+   from the cream panel — so the dark text must be set on the elements too,
+   or the bullets read white-on-cream in dark mode. */
+.tailor-cv p, .tailor-cv li { color: #141a16; }
+.tailor-cv-role { margin: 0 0 var(--s-2); font-weight: 600; }
+.tailor-bullets { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--s-2); font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; }
+/* The "Missing" line sits on its own row below the bullets (12px clear),
+   with a small label in the eyebrow style. The card is always cream, so
+   the label is dark ink at 70% on cream. */
+.tailor-missing { margin: 12px 0 0; font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; }
+.tailor-missing-label { font: 500 var(--fs-12)/1.2 var(--font-sans); letter-spacing: 0; color: rgba(10, 15, 13, 0.7); margin-right: var(--s-2); }
+.tailor-bullets mark.kw-found { background: rgb(20 26 22 / 0.08); color: #141a16; border-radius: 3px; padding: 0 0.2em; font-weight: 600; }
+.ats-shot { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-6); align-items: start; }
+.ats-readback { background: #fffdf8; color: #141a16; border-radius: var(--r-panel); padding: var(--s-4); font: 400 var(--fs-14)/1.7 var(--font-mono); }
+/* Same base.css p/li rule as .tailor-cv (see above): the read-back lines
+   need their colour set directly. */
+.ats-readback p { color: #141a16; }
+.ats-line { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.ats-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+/* Scoped to the shot: the editor's generic .ats-check (editor.css, a
+   2-column grid for icon + text) is imported after this file and would
+   otherwise win at the same specificity, pushing "Pass" onto its own row.
+   The landing row is one flex line — dot + label + status — that never
+   wraps apart: the label may shrink (its text wraps inside the row), the
+   status never wraps or shrinks. */
+.ats-shot .ats-check { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; flex-wrap: nowrap; }
+.ats-shot .ats-check-label { min-width: 0; }
+.ats-check-status { margin-left: auto; color: var(--muted); font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; white-space: nowrap; flex: none; }
+@media (max-width: 767px) {
+  /* One column on mobile: the two-column shot squeezed the checks to ~130px,
+     too narrow for dot + label + Pass on one line even as flex. */
+  .ats-shot { grid-template-columns: 1fr; }
+}
+.cover-shot { padding: var(--s-5); display: grid; gap: var(--s-4); }
+/* The letter is a cream paper sheet, smaller and centred on the dark
+   canvas — the same treatment as the hero's CV page. */
+.cover-paper { width: 100%; max-width: 34rem; margin-inline: auto; background: #fffdf8; color: #141a16; border-radius: var(--r-panel); padding: var(--s-4) var(--s-5); box-shadow: 0 24px 48px rgb(0 0 0 / 0.45); }
+/* Same base.css p/li rule as .tailor-cv (see above): the letter text needs
+   its colour set directly, or it reads white-on-cream in dark mode. */
+.cover-paper p { color: #141a16; }
+.cover-meta { display: grid; gap: var(--s-1); padding-bottom: var(--s-3); border-bottom: 1px solid rgb(20 26 22 / 0.12); font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; }
+.cover-meta p { margin: 0; }
+.cover-draft { display: grid; gap: var(--s-3); max-width: 60ch; font-size: var(--fs-16); line-height: 1.6; }
+.cover-draft p { margin: 0; }
+/* Inline caret at the end of the line being typed. It blinks from the JS
+   loop (see landing.ts), so it freezes on hover and is static under
+   reduced motion. */
+.cover-caret { display: inline-block; width: 8px; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: #141a16; }
+
+@media (max-width: 899px) {
+  .feature-head { flex-direction: column; align-items: flex-start; }
+  .tailor-shot, .ats-shot { grid-template-columns: 1fr; }
+}
+
+/* ----- Footer bottom bar ----- */
+.footer-brand { display: grid; gap: var(--s-2); align-content: start; max-width: 22rem; }
+.footer-brand .footer-note { margin: 0; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-4); margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); font-size: var(--fs-body); line-height: 1.333; letter-spacing: -0.005em; color: var(--muted); }
+.footer-status { display: inline-flex; align-items: center; gap: var(--s-2); }
+.footer-bottom p { margin: 0; }

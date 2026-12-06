@@ -1,0 +1,173 @@
+/* Portfolio feature: start screen, guided wizard, split editor + live preview. */
+
+.pf-view { max-width: 1400px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+/* When the properties panel is docked the view widens past its 1400px cap,
+   or the four columns would still squeeze the preview (see editor.css). */
+.pf-view.has-props { max-width: 110rem; }
+/* The shared top bar bleeds to the viewport edges like the CV editor's. */
+.pf-view > .app-bar { margin: -1.5rem -1.25rem 0; }
+/* The properties panel is a permanent third grid column from 1280px up
+   (wider still past 1680px); below 900px the Design section is the bottom
+   sheet again (components.css). */
+@media (min-width: 1680px) {
+  .pf-shell { grid-template-columns: 15rem minmax(0, 1fr) 24rem; }
+}
+.pf-app-bar .brand-btn { flex: none; }
+.pf-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.pf-top h1 { margin: 0; }
+.pf-top-actions { display: flex; align-items: center; gap: 0.5rem; }
+.pf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.6rem 0; }
+.pf-field { display: flex; flex-direction: column; gap: 0.3rem; margin: 0.6rem 0; }
+.pf-field > span, .pf-field-label { font-size: var(--fs-14); font-weight: 600; color: var(--muted); }
+.pf-field input, .pf-field textarea, .pf-field select { font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--hairline, #e5e5e5); border-radius: 10px; background: var(--surface, #fff); color: var(--ink, #141a16); width: 100%; box-sizing: border-box; }
+.pf-field textarea { resize: vertical; }
+.pf-inline { flex-direction: row; align-items: center; margin: 0; }
+.pf-inline select { width: auto; }
+/* Design drawer: inline fields stack so their selects take the full drawer width. In a row the select sizes
+ * to its longest option ("Coach (Instrument Sans + Fraunces)") and overflows the 22rem drawer — horizontal
+ * scrollbar, and the selected value truncates.
+ * Stacking alone is NOT enough: `.pf-field select` (0,1,1) beats `.ui-select` (0,1,0), so the drawer
+ * selects rendered at the inherited 17px font with 12px right padding — the longest option measured
+ * 294.5px against a 293px text area, and the Elias value (272.3px) sat 7px from the chevron. Restore the
+ * intended .ui-select type (14px/500) and its 2rem chevron padding here, so the longest value fits with room.
+ * `.pf-field select` also wipes the chevron with its `background` shorthand, so re-declare it verbatim —
+ * without it the 2rem gap is empty and the control reads as a text input. */
+.design-drawer .pf-field.pf-inline { flex-direction: column; align-items: stretch; }
+.design-drawer .pf-field.pf-inline select { width: 100%; min-width: 0; font: 500 var(--fs-14)/1 var(--font-sans); padding: 0 2rem 0 var(--s-3); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right 0.6rem center; }
+.pf-check { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0; font-size: var(--fs-16); }
+.pf-check input { width: 1.1rem; height: 1.1rem; }
+
+/* Pass 3 start page: split screen — compact start options left, large live
+   preview + template switcher right. */
+.pf-start { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); align-items: start; }
+/* Extra space under the page title before the options/preview rows. */
+.pf-start-head { grid-column: 1 / -1; margin-bottom: var(--s-5); }
+.pf-start-head h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+.pf-start-options { display: grid; gap: var(--s-4); align-content: start; }
+.pf-start-preview { min-width: 0; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: 5rem; }
+.pf-start-preview-wrap { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-card); background: #fff; transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+.pf-start-preview-switching { opacity: 0; transform: scale(0.98); }
+.pf-start-preview-frame { display: block; width: 1200px; height: 900px; border: 0; transform: scale(var(--pf-scale, 0.25)); transform-origin: top left; background: #fff; }
+.pf-start-switcher-label { margin: 0; font: 500 var(--fs-12)/1.2 var(--font-sans); letter-spacing: 0; color: var(--muted); }
+.pf-start-switcher { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+.pf-start-switch { padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; cursor: pointer; text-align: left; }
+.pf-start-switch[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.pf-start-switch > span { display: block; padding: var(--s-2) var(--s-3); font: 600 var(--fs-14)/1.3 var(--font-sans); color: var(--ink); }
+.pf-start-switch .pf-template-thumb { border: 0; border-radius: 0; }
+.pf-start-card { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+/* Compact start options: ~22px headings, 14px body (Pass 4 brief §5). */
+.pf-start-card h2 { margin: 0; font-size: 1.375rem; }
+.pf-start-card p { margin: 0; font-size: 0.875rem; }
+/* Empty-CV disabled state: the action button is disabled, and this ink
+   link takes the user to the CV editor to add a CV first. */
+.pf-start-card.is-disabled .btn-primary { opacity: 0.55; }
+.pf-empty-cv-link { font-size: 0.875rem; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.pf-start-card textarea { width: 100%; font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--hairline, #e5e5e5); border-radius: 10px; box-sizing: border-box; }
+
+.pf-review { max-width: 68ch; }
+.pf-review-list { list-style: none; padding: 0; }
+.pf-review-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--hairline, #e5e5e5); }
+
+.pf-progress { height: 8px; border-radius: 99px; background: var(--sunk, #f3ede2); overflow: hidden; margin-bottom: 1.5rem; }
+.pf-progress-bar { height: 100%; width: 100%; background: var(--ink); border-radius: 99px; transform: scaleX(0); transform-origin: left center; transition: transform 200ms var(--ease); }
+.pf-wizard-body { max-width: 720px; }
+.pf-wizard-nav { justify-content: space-between; margin-top: 1.5rem; }
+.pf-step-label { font-size: var(--fs-14); color: var(--muted); }
+.pf-step h2 { margin-top: 0; }
+.pf-card { border: 1px solid var(--hairline, #e5e5e5); border-radius: 16px; padding: 1rem; margin: 0.75rem 0; background: var(--surface, #fff); }
+
+/* Three-column editor shell (Framer-like): left sections rail | centre dark
+   canvas with the device-size preview | right properties panel (Design
+   controls on top, then the selected section's form). */
+.pf-shell { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 21rem; gap: 1.5rem; align-items: start; margin-top: 1.5rem; overflow-anchor: none; }
+.pf-form-card { background: var(--surface, #fff); border: 1px solid var(--line); border-radius: var(--r-card); padding: 1.5rem; min-width: 0; }
+.pf-rail { min-width: 0; }
+.pf-rail .section-rows { margin-top: 0.5rem; }
+/* Centre canvas: dark ink in both themes, so the rendered site reads as a
+   device on a canvas; the preview bar + frame sit inside it. */
+.pf-preview-col { position: sticky; top: 4.25rem; max-height: calc(100vh - 5rem); min-width: 0; display: flex; flex-direction: column; background: #0A0F0D; border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-3); }
+.pf-preview-col .pf-preview-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* The preview bar is the canvas chrome: dark with warm-white controls in
+   both themes, so the quiet icon buttons stay legible on the dark canvas. */
+.pf-preview-col .pf-preview-bar { background: #111816; border-color: rgb(244 241 234 / 0.08); }
+.pf-preview-col .pf-preview-bar .btn { color: #F4F1EA; }
+.pf-preview-col .pf-preview-bar select { background-color: #111816; border-color: rgb(244 241 234 / 0.16); color: #F4F1EA; }
+/* Right properties panel: its own scroll column, sticky like the canvas. */
+.pf-props { min-width: 0; display: flex; flex-direction: column; gap: 1rem; position: sticky; top: 4.25rem; max-height: calc(100vh - 5rem); overflow-y: auto; }
+/* The Design section docks as the top panel section from 900px up (below
+   that it is the fixed bottom sheet from components.css). */
+@media (min-width: 900px) {
+  .pf-props .pf-theme-drawer { position: static; width: auto; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: none; animation: none; overflow: visible; max-height: none; }
+}
+/* Design drawer content: the theme controls, stacked. */
+.pf-theme { display: grid; gap: 0.75rem; padding: 1rem; background: var(--surface, #fff); }
+.pf-swatches { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pf-theme .pf-field { margin: 0; }
+.pf-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.pf-swatch.selected { border-color: var(--ink, #141a16); outline: 2px solid var(--ink, #141a16); outline-offset: 2px; }
+.pf-ai-host { margin-bottom: 1rem; }
+.pf-ai-host:empty { display: none; }
+
+.pf-section { margin-bottom: 1rem; }
+.pf-section-head { display: flex; align-items: center; gap: 0.5rem; }
+.pf-section-head h2 { margin: 0; margin-right: auto; }
+.pf-section-head .btn { padding: 0.3rem 0.6rem; }
+.pf-issues { border: 1px solid var(--warn, #b4532a); border-radius: 12px; padding: 1rem; margin-top: 1rem; }
+.pf-issues h3 { margin: 0 0 0.5rem; }
+
+.pf-preview-wrap { position: relative; border: 1px solid var(--hairline, #e5e5e5); border-radius: 16px; overflow: hidden; background: #fff; }
+.pf-preview-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--hairline, #e5e5e5); background: var(--surface, #fff); }
+.pf-preview-bar .btn { padding: 0.35rem 0.7rem; font-size: var(--fs-14); }
+.pf-preview-bar select { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--hairline, #e5e5e5); border-radius: 8px; background: var(--surface, #fff); }
+.pf-preview-frame { display: block; width: 100%; flex: 1; min-height: 60vh; border: 0; background: #fff; margin: 0 auto; }
+/* The frame is sized by JS (previewFrameSize): render at the device width,
+   scaled to fit the column. The dark canvas shows only when the
+   scaled frame is narrower than the column (mobile, or tablet on a very
+   wide screen). */
+.pf-preview-wrap.pf-tablet, .pf-preview-wrap.pf-mobile { background: var(--sunk); }
+
+.pf-photo { margin: 0.75rem 0; }
+.pf-thumb { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid var(--hairline, #e5e5e5); display: block; margin: 0.5rem 0; }
+.pf-crop { border: 1px dashed var(--hairline, #e5e5e5); border-radius: 12px; padding: 0.75rem; margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+.pf-crop-img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 1px solid var(--hairline, #e5e5e5); }
+.pf-crop .pf-field { flex-direction: row; align-items: center; width: 100%; }
+.pf-crop .pf-field > span { flex: none; min-width: 5.5rem; }
+.pf-crop .pf-field input { flex: 1; }
+.pf-zip-list { margin-top: 1rem; }
+.pf-zip-list ul { columns: 2; }
+
+@media (max-width: 1279px) {
+  .pf-shell { grid-template-columns: 15rem minmax(0, 1fr); }
+  .pf-preview-col { position: static; max-height: none; }
+  .pf-props { grid-column: 1 / -1; position: static; max-height: none; overflow-y: visible; }
+  /* Definite wrap height: below 1280px the column is in normal flow, so a
+     content-driven wrap height fed applyPreviewScale's wrapHeight / scale
+     back into itself through the ResizeObserver — the iframe's layout height
+     grew without bound (33M px at 1024px, Chrome's cap). flex: none, or the
+     wrap's flex: 1 (basis 0%) would override the height in the column flex
+     direction and the loop would survive. With a fixed wrap height the
+     measurement is stable. */
+  .pf-preview-col .pf-preview-wrap { flex: none; height: 78vh; }
+  .pf-preview-frame { min-height: 78vh; }
+  .pf-start { grid-template-columns: 1fr; }
+  .pf-start-preview { position: static; }
+  .pf-start-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .pf-shell { grid-template-columns: 1fr; }
+  .pf-rail { display: none; }
+  .pf-shell.mobile-show-edit .pf-preview-col { display: none; }
+  .pf-shell.mobile-show-preview .pf-props { display: none; }
+}
+/* The portfolio bar carries undo/redo on top of the CV bar's controls:
+   hide its wordmark at tablet widths so the name input keeps room, and
+   hide "Preview in new tab" below 900px (the bottom tab bar reaches the
+   in-editor preview there). */
+@media (max-width: 1279px) { .pf-app-bar .wordmark { display: none; } }
+@media (max-width: 899px) { .pf-preview-tab-btn { display: none; } }
+@media (max-width: 639px) {
+  .pf-download-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-progress-bar { transition: none; }
+}

@@ -1,0 +1,179 @@
+/* Template preview styles, scoped under .paper[data-template="..."].
+   Fonts come only from CSS variables; colours reuse existing tokens. */
+
+/* ---- minimal .paper base (full paper/colour work comes in Prompt 2) ---- */
+.paper {
+  background: #fffdf8;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.1);
+  /* An A4 page, centred: the preview reads as a sheet of paper, not a full-width panel.
+     Gallery thumbnails override width below; Letter widens to 8.5in. */
+  width: 100%;
+  max-width: 210mm;
+  margin-inline: auto;
+}
+.paper[data-page-size="letter"] { max-width: 8.5in; }
+
+/* ---- design settings applied to every template ---- */
+.paper[data-font-size="s"] { font-size: 0.8rem; }
+.paper[data-font-size="l"] { font-size: 0.95rem; }
+.paper[data-spacing="tight"] { line-height: 1.35; }
+.paper[data-spacing="roomy"] { line-height: 1.7; }
+/* Body text follows the chosen font pair (preview.ts sets --paper-body-font from
+   FONT_PAIRS). Headings stay template-owned: that is what keeps Classic serif
+   and Modern sans distinct when the pair is at its default (serif). The mono
+   pair's accent is a mono contact line, on ATS-safe templates only. */
+.paper[data-template="classic"][data-font-pair="mono"] .contact,
+.paper[data-template="modern"][data-font-pair="mono"] .contact,
+.paper[data-template="compact"][data-font-pair="mono"] .contact,
+.paper[data-template="academic"][data-font-pair="mono"] .contact { font-family: var(--font-mono); font-size: 0.85em; }
+
+/* ---- shared creative bits ---- */
+.paper .skill-pills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding-left: 0; margin: 0.2rem 0 0.5rem; }
+.paper .skill-pills li { border: 1px solid currentColor; border-radius: var(--r-pill); padding: 0.15rem 0.7rem; font-size: 0.85em; }
+.paper .initials-block { display: flex; align-items: center; justify-content: center; width: 4.5rem; height: 4.5rem; font-size: 1.6rem; font-weight: 700; }
+/* A stored photo replaces the initials in the same slot, keeping its shape. */
+.paper img.initials-block,
+.paper img.initials-blob { object-fit: cover; padding: 0; }
+.paper .cv-head { margin-bottom: 0.75rem; }
+
+/* ---- Classic: serif headings, ruled sections ----
+   Serif name and title-case serif section headings, each over a full-width
+   thin rule. Body text follows the font pair (sans at the default serif pair). */
+.paper[data-template="classic"] { font-family: var(--paper-body-font, var(--font-sans)); }
+.paper[data-template="classic"] h1 { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; line-height: 1.15; color: #111111; }
+.paper[data-template="classic"] h2 { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; text-transform: none; letter-spacing: 0.01em; color: #111111; border-bottom: 1px solid #222222; padding-bottom: 0.25rem; margin: 1.1rem 0 0.5rem; }
+
+/* ---- Modern: clean sans, accent headings ----
+   Sans throughout, a thick accent rule under the header block, and accent
+   uppercase tracked section headings with NO full-width rule — the opposite
+   silhouette to Classic. The accent is the design accent, so this stays
+   distinct even when the accent is the default ink (#1F2937): the 3px header
+   rule and the rule-less headings carry the look, not the hue alone. */
+.paper[data-template="modern"] { font-family: var(--paper-body-font, var(--font-sans)); }
+.paper[data-template="modern"] h1 { font-family: var(--font-sans); font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; color: #111111; }
+.paper[data-template="modern"] h2 { font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); border-bottom: none; padding-bottom: 0; margin: 1.25rem 0 0.5rem; }
+.paper[data-template="modern"] .cv-head { border-bottom: 3px solid var(--accent); padding-bottom: 0.75rem; margin-bottom: 1rem; }
+
+/* ---- Compact: tighter type, smaller name ----
+   Sans throughout and measurably denser than Classic at every size: smaller
+   type, tighter leading, tighter margins and padding, so the same CV runs
+   visibly shorter. (Previously the h1/h2 had no font rule here, so they fell
+   back to editor.css Helvetica while the body was Instrument Sans.) */
+.paper[data-template="compact"] { font-family: var(--paper-body-font, var(--font-sans)); font-size: 0.8rem; line-height: 1.35; padding: 1.1rem 1.5rem; }
+.paper[data-template="compact"][data-font-size="s"] { font-size: 0.75rem; }
+.paper[data-template="compact"][data-font-size="l"] { font-size: 0.88rem; }
+.paper[data-template="compact"][data-spacing="tight"] { line-height: 1.25; }
+.paper[data-template="compact"][data-spacing="roomy"] { line-height: 1.45; }
+.paper[data-template="compact"] h1 { font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700; line-height: 1.15; color: #111111; }
+.paper[data-template="compact"] h2 { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #111111; border-bottom: 1px solid #222222; padding-bottom: 2px; margin: 0.55rem 0 0.25rem; }
+.paper[data-template="compact"] p { margin: 0.1rem 0; }
+.paper[data-template="compact"] ul { margin: 0.1rem 0 0.35rem; }
+.paper[data-template="compact"] .entry { margin-bottom: 0.25rem; }
+.paper[data-template="compact"] .contact { margin: 0.1rem 0 0.3rem; }
+.paper[data-template="compact"] .cv-head { margin-bottom: 0.4rem; }
+
+/* ---- Academic: serif throughout, quiet rules, centred header ----
+   Serif headings with wide-tracked uppercase labels, education first (see
+   templateSectionOrder), projects/publications after experience. The centred
+   header is the other half of the distinction from Classic, which is left
+   aligned with title-case headings. */
+.paper[data-template="academic"] { font-family: var(--paper-body-font, var(--font-sans)); }
+.paper[data-template="academic"] h1 { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; line-height: 1.15; color: #111111; }
+.paper[data-template="academic"] h2 { font-family: var(--font-serif); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: #111111; border-bottom: 1px solid #222222; padding-bottom: 0.25rem; margin: 1.1rem 0 0.45rem; }
+.paper[data-template="academic"] .cv-head { text-align: center; margin-bottom: 0.5rem; }
+
+/* ---- Mono Poster: charcoal page, huge condensed name, outlined pill labels ---- */
+.paper[data-template="mono-poster"]:not([data-print-friendly="true"]) { background: #181818; color: #f5f5f0; border-color: #181818; }
+.paper[data-template="mono-poster"]:not([data-print-friendly="true"]) h1,
+.paper[data-template="mono-poster"]:not([data-print-friendly="true"]) h2,
+.paper[data-template="mono-poster"]:not([data-print-friendly="true"]) p,
+.paper[data-template="mono-poster"]:not([data-print-friendly="true"]) li,
+.paper[data-template="mono-poster"]:not([data-print-friendly="true"]) .contact { color: #f5f5f0; }
+.paper[data-template="mono-poster"] { font-family: var(--font-sans); }
+.paper[data-template="mono-poster"] h1 { font-family: var(--font-display, var(--font-sans)); font-size: clamp(2.4rem, 8vw, 3.6rem); line-height: 0.95; letter-spacing: 0.01em; text-transform: uppercase; }
+.paper[data-template="mono-poster"] h2 { display: inline-block; border: 1px solid currentColor; border-radius: var(--r-pill); padding: 0.15rem 0.8rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; }
+.paper[data-template="mono-poster"] .cv-head { display: flex; flex-direction: column; gap: 0.75rem; }
+.paper[data-template="mono-poster"] .initials-block { border: 2px solid currentColor; font-family: var(--font-display, var(--font-sans)); }
+.paper[data-template="mono-poster"] img.initials-block { object-fit: cover; border: 2px solid currentColor; padding: 0; }
+
+/* ---- Portrait Bold: black page, oversized name, dark panels, one light contact card ---- */
+.paper[data-template="portrait-bold"]:not([data-print-friendly="true"]) { background: #0a0a0a; color: #f5f5f0; border-color: #0a0a0a; }
+.paper[data-template="portrait-bold"]:not([data-print-friendly="true"]) h1,
+.paper[data-template="portrait-bold"]:not([data-print-friendly="true"]) h2,
+.paper[data-template="portrait-bold"]:not([data-print-friendly="true"]) p,
+.paper[data-template="portrait-bold"]:not([data-print-friendly="true"]) li { color: #f5f5f0; }
+.paper[data-template="portrait-bold"] { font-family: var(--font-sans); position: relative; }
+/* A stored photo becomes the full-bleed black-and-white page background,
+   darkened so the panels and text stay readable. The header and body must be
+   positioned, or the absolute background would paint over them. */
+.paper[data-template="portrait-bold"] .photo-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.paper[data-template="portrait-bold"] .photo-bg-shade { position: absolute; inset: 0; background: rgb(10 10 10 / 0.55); }
+.paper[data-template="portrait-bold"] .cv-head,
+.paper[data-template="portrait-bold"] .cv-body { position: relative; }
+.paper[data-template="portrait-bold"] h1 { font-family: var(--font-display, var(--font-sans)); font-size: clamp(2.6rem, 9vw, 4rem); line-height: 0.95; text-transform: uppercase; }
+.paper[data-template="portrait-bold"] h2 { font-family: var(--font-display, var(--font-sans)); letter-spacing: 0.06em; border-bottom: 2px solid var(--accent); padding-bottom: 0.25rem; }
+.paper[data-template="portrait-bold"] .cv-section { background: rgb(255 255 255 / 0.06); border-radius: 20px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+.paper[data-template="portrait-bold"][data-print-friendly="true"] .cv-section { background: var(--sunk); }
+.paper[data-template="portrait-bold"] .contact-card { background: #f5f5f0; color: #111111; border-radius: 20px; padding: 0.6rem 0.9rem; margin-top: 0.6rem; max-width: none; }
+.paper[data-template="portrait-bold"] .contact-card p { color: #111111; }
+
+/* ---- Warm Editorial: cream page, warm-brown serif, calm two columns ---- */
+.paper[data-template="warm-editorial"] { background: #faf3e8; color: #2b2016; border-color: #e8dcc8; font-family: var(--font-serif); }
+.paper[data-template="warm-editorial"] h1,
+.paper[data-template="warm-editorial"] h2,
+.paper[data-template="warm-editorial"] p,
+.paper[data-template="warm-editorial"] li,
+.paper[data-template="warm-editorial"] .contact { color: #2b2016; }
+.paper[data-template="warm-editorial"] h1 { font-family: var(--font-serif); font-size: clamp(1.9rem, 5vw, 2.6rem); color: #6b3a1f; line-height: 1.05; }
+.paper[data-template="warm-editorial"] h2 { font-family: var(--font-serif); color: #6b3a1f; border-bottom: 1px solid #c9a98a; text-transform: none; letter-spacing: 0.02em; font-size: 1rem; }
+.paper[data-template="warm-editorial"] .cv-head { display: flex; gap: 1rem; align-items: flex-start; }
+.paper[data-template="warm-editorial"] .initials-block { border: 1px solid #6b3a1f; color: #6b3a1f; border-radius: 50%; flex: none; font-family: var(--font-serif); }
+.paper[data-template="warm-editorial"] .cv-body { columns: 2; column-gap: 2rem; }
+.paper[data-template="warm-editorial"] .cv-section { break-inside: avoid; margin-bottom: 0.5rem; }
+.paper[data-template="warm-editorial"] .skill-pills li { border-color: #6b3a1f; color: #6b3a1f; }
+
+/* ---- Noir Accent: black page, vertical contact strip, red accent ---- */
+.paper[data-template="noir-accent"]:not([data-print-friendly="true"]) { background: #0c0c0c; color: #f5f5f0; border-color: #0c0c0c; }
+.paper[data-template="noir-accent"]:not([data-print-friendly="true"]) h1,
+.paper[data-template="noir-accent"]:not([data-print-friendly="true"]) h2,
+.paper[data-template="noir-accent"]:not([data-print-friendly="true"]) p,
+.paper[data-template="noir-accent"]:not([data-print-friendly="true"]) li { color: #f5f5f0; }
+.paper[data-template="noir-accent"] { position: relative; font-family: var(--font-sans); }
+/* The vertical contact strip lives in the left margin; the header is inset by
+   the same 2rem as .cv-body, so the strip never touches the blob or the name. */
+.paper[data-template="noir-accent"] .cv-head { padding-left: 2rem; }
+.paper[data-template="noir-accent"] h1 { font-family: var(--font-display, var(--font-sans)); font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1; text-transform: uppercase; }
+.paper[data-template="noir-accent"] h1 .surname { font-family: var(--font-serif); font-style: italic; text-transform: none; color: #e5484d; }
+.paper[data-template="noir-accent"] h2 { font-family: var(--font-display, var(--font-sans)); letter-spacing: 0.14em; text-transform: uppercase; border-bottom: none; font-size: 0.8rem; }
+.paper[data-template="noir-accent"] .cv-body { padding-left: 2rem; }
+.paper[data-template="noir-accent"] .contact-strip { position: absolute; left: 0.55rem; top: 2rem; bottom: 2rem; writing-mode: vertical-rl; font-size: 0.75rem; letter-spacing: 0.08em; color: #b9b9b4; overflow: hidden; }
+.paper[data-template="noir-accent"] .initials-blob { display: flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; border-radius: 46% 54% 52% 48% / 48% 46% 54% 52%; background: rgb(229 72 77 / 0.16); color: #e5484d; font-family: var(--font-serif); font-style: italic; font-size: 1.5rem; margin-bottom: 0.75rem; }
+.paper[data-template="noir-accent"] .skill-pills li { border-color: #e5484d; color: #f0a3a5; }
+.paper[data-template="noir-accent"][data-print-friendly="true"] .skill-pills li { color: #b91c1c; }
+
+/* ---- Pop Block: white page, big purple name, lime label, purple card, filled pill headings ---- */
+.paper[data-template="pop-block"] { position: relative; overflow: clip; background: #ffffff; color: #111111; font-family: var(--font-sans); }
+.paper[data-template="pop-block"] h1 { font-family: var(--font-display, var(--font-sans)); font-size: clamp(2.4rem, 8vw, 3.8rem); line-height: 0.95; color: #6d28d9; text-transform: uppercase; }
+.paper[data-template="pop-block"] .job-label { display: inline-block; background: #a3e635; color: #1a2e05; font-weight: 700; padding: 0.2rem 0.8rem; transform: rotate(-2deg); margin: 0.5rem 0; }
+.paper[data-template="pop-block"] h2 { display: inline-block; background: #6d28d9; color: #ffffff; border-bottom: none; border-radius: var(--r-pill); padding: 0.25rem 0.9rem; font-size: 0.8rem; }
+.paper[data-template="pop-block"] .contact-card { display: flex; gap: 0.75rem; align-items: center; background: #6d28d9; color: #ffffff; border-radius: 20px; padding: 0.75rem 1rem; margin-top: 0.75rem; }
+.paper[data-template="pop-block"] .contact-card p { color: #ffffff; margin: 0; }
+.paper[data-template="pop-block"] .initials-block { background: #a3e635; color: #1a2e05; border-radius: 20px; flex: none; font-family: var(--font-display, var(--font-sans)); }
+.paper[data-template="pop-block"] .shape { position: absolute; pointer-events: none; }
+.paper[data-template="pop-block"] .shape-circle { width: 5rem; height: 5rem; border-radius: 50%; background: #a3e635; right: -1.5rem; top: 6rem; opacity: 0.8; }
+.paper[data-template="pop-block"] .shape-arrow { right: 1rem; bottom: 1rem; font-size: 2rem; color: #6d28d9; }
+
+/* ---- Template gallery ---- */
+.template-gallery { display: flex; flex-direction: column; gap: var(--s-5); }
+.gallery-family h3 { margin: 0 0 var(--s-3); }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s-4); }
+.template-card { display: flex; flex-direction: column; gap: var(--s-2); text-align: left; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-card); padding: var(--s-3); cursor: pointer; }
+.template-card[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
+.template-card h4 { margin: 0; }
+.template-card .muted { margin: 0; }
+.template-thumb { overflow: hidden; border-radius: 4px; border: 1px solid var(--line); background: var(--sunk); }
+.template-thumb .paper { width: 595px; transform: scale(var(--thumb-scale, 0.4)); transform-origin: top left; margin: 0; min-height: 0; box-shadow: none; }
+.creative-note { margin: 0; font-size: var(--fs-12); color: var(--warn-ink); }
+.creative-note-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); margin: var(--s-2) 0; }
+.creative-note-wrap[hidden] { display: none; }
+.ats-copy-btn { align-self: flex-start; }

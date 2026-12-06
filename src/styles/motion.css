@@ -1,0 +1,127 @@
+/* Motion: Prompt 6 (one easing curve, transform/opacity only) with the
+   pass-3 landing timings: sections and product frames fade up 16-24px with
+   a slight scale 0.98→1 on enter, 500-700ms ease-out; nav dropdowns
+   150ms fade/scale. The editor keeps its 250ms interactions. Everything
+   off under reduced motion. Only the hero demo loops; the other demos
+   play once when they scroll into view, then rest on the final frame.
+   All pause on hover. */
+
+/* ---------- Theme cross-fade (250ms colour shift) ---------- */
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease, fill 250ms ease, stroke 250ms ease, box-shadow 250ms ease !important;
+}
+
+/* ---------- Buttons: press translateY(1px), hover colour shift ---------- */
+.btn {
+  position: relative;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.btn:hover:not(:disabled):not(.btn-primary):not(.btn-quiet) { background: var(--sunk); border-color: var(--faint); }
+.btn-quiet:hover:not(:disabled) { background: var(--sunk); color: var(--ink); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+/* Focus is a plain ink outline, no coloured halo. */
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.btn-invert { background: #ffffff; color: #000000; border-color: transparent; box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.5); }
+
+/* Busy state: static dots. Nothing loops. */
+.btn.is-busy { cursor: progress; opacity: 1; }
+.btn:disabled.is-busy { opacity: 0.9; }
+.dots { display: inline-flex; gap: 4px; align-items: center; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+
+/* ---------- Nav links: hover colour shift only ---------- */
+.nav-link { position: relative; }
+
+/* ---------- Hero entrance: fade/slide up with stagger (pass 3: 600ms).
+   Scoped to the not-yet-entered landing: the landing adds .hero-entered
+   after the longest entrance finishes (see landing.ts), so the entrance
+   plays once on first paint and later visits stay instantly visible
+   instead of replaying from opacity 0. ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: none; } }
+.landing-view:not(.hero-entered) .hero-enter { animation: rise 600ms var(--ease) both; }
+.landing-view:not(.hero-entered) .hero-enter[data-stagger="1"] { animation-delay: 80ms; }
+.landing-view:not(.hero-entered) .hero-enter[data-stagger="2"] { animation-delay: 160ms; }
+.landing-view:not(.hero-entered) .hero-enter[data-stagger="3"] { animation-delay: 240ms; }
+.landing-view:not(.hero-entered) .hero-enter[data-stagger="4"] { animation-delay: 320ms; }
+
+/* ---------- Scroll reveal: IntersectionObserver fallback adds .in;
+   scroll-driven CSS when the browser supports it. Both paths use the
+   same .reveal class: the @supports block below drives the rise from the
+   viewport entry, so the fallback in landing.ts must (and does) bail out
+   when scroll-driven animations exist. ---------- */
+.reveal { opacity: 0; transform: translateY(20px) scale(0.98); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise 600ms var(--ease) both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+
+/* ---------- Cards lift slightly on hover ---------- */
+.lift { transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.lift:hover { transform: translateY(-2px); border-color: var(--faint); }
+
+/* ---------- Nav dropdowns: scale/fade in, 150ms (pass 3) ---------- */
+@keyframes pop-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.menu-pop { animation: pop-in 150ms var(--ease); transform-origin: top center; }
+
+/* ---------- Sliding pill indicators ----------
+   The pill glides on transform only. Its width/height are set to the
+   active button's size in slider.ts and snap instantly — width/height
+   are layout properties and never transition here. */
+.slider-host { position: relative; }
+.pill-slider { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: var(--r-input); background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong), var(--shadow); transition: transform 250ms var(--ease), opacity 200ms var(--ease); pointer-events: none; z-index: 0; }
+.segmented .seg-btn, .right-tabs .seg-btn, .section-nav .section-tab { position: relative; z-index: 1; background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+.seg-btn[aria-pressed="true"], .seg-btn[aria-selected="true"], .section-tab.active { font-weight: 600; }
+
+/* ---------- Match gauge: the arc fills in 250ms when the score changes ----------
+   --off is a registered custom property, so changing it animates; without
+   @property the dashoffset would jump instead of filling. */
+@property --off { syntax: "<number>"; inherits: false; initial-value: 0; }
+.gauge-value { stroke-dasharray: 100; stroke-dashoffset: var(--off, 0); transition: --off 250ms var(--ease); }
+
+/* ---------- Moment 2: template switch morphs via the View Transitions API ----------
+   preview.ts starts the transition; the editor paper is the named element. */
+.paper-main { view-transition-name: cv-paper; }
+::view-transition-old(cv-paper), ::view-transition-new(cv-paper) { animation-duration: 250ms; animation-timing-function: cubic-bezier(.44,0,.56,1); }
+
+/* ---------- Moment 3: an accepted rewrite ----------
+   The old bullet strikes through, the new text fades in, and the changed
+   line carries a brief mint highlight that fades out over ~1s. The flash
+   is an opacity fade on a mint overlay (::after on the bullet), never a
+   background-color animation — keyframe animations here are
+   transform/opacity only. The overlay's base opacity is 0, so under
+   reduced motion (animation: none) it simply never appears. The
+   "accepted" class lives 1000ms in forms.ts, exactly the flash length. */
+.bullet.accepting textarea { text-decoration: line-through; color: var(--muted); }
+.bullet.accepted textarea { animation: accept-fade 250ms var(--ease); }
+.bullet.accepted { position: relative; }
+.bullet.accepted::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-input); background: rgb(185 227 198 / 0.7); opacity: 0; pointer-events: none; animation: accept-flash 1s ease-out both; }
+@keyframes accept-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes accept-flash { from { opacity: 1; } to { opacity: 0; } }
+
+/* ---------- Design drawer slide-in ---------- */
+@keyframes drawer-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes sheet-up { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Section switch cross-fade: the centre form fades in on switch ---------- */
+@keyframes section-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.form-host { animation: section-in 250ms var(--ease); }
+
+/* ---------- Closing call to action: centred band on the #000 canvas ---------- */
+.cta-band { background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); padding-block: var(--section); }
+.cta-inner { display: grid; gap: var(--s-3); justify-items: center; text-align: center; }
+.cta-band h2 { color: var(--ink); max-width: 20ch; margin: 0; }
+.cta-band p { color: var(--muted); max-width: 52ch; margin: 0; }
+.cta-band .row { justify-content: center; margin-top: var(--s-2); }
+
+/* ---------- Reduced motion: everything static but usable ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .hero-enter { animation: none !important; }
+}
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+:root[data-motion="off"] ::view-transition-group(*), :root[data-motion="off"] ::view-transition-old(*), :root[data-motion="off"] ::view-transition-new(*) { animation: none !important; }
+:root[data-motion="off"] .reveal { opacity: 1 !important; transform: none !important; }

@@ -1,0 +1,261 @@
+/* Editor: app bar, workspace, entries, suggestion cards, ATS view, ledger timeline, print. */
+
+/* ---------- App bar: 56px, one row ---------- */
+.app-bar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--line-strong); }
+.app-bar-inner { max-width: 90rem; margin: 0 auto; height: 3.5rem; padding: 0 var(--s-5); display: flex; align-items: center; gap: var(--s-3); }
+.app-bar-actions { margin-left: auto; display: flex; align-items: center; gap: var(--s-2); min-width: 0; flex: none; }
+.saved { margin: 0; white-space: nowrap; font: 500 var(--fs-12)/1.3 var(--font-sans); color: var(--muted); }
+.offline-pill { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 var(--s-3); border-radius: var(--r-input); background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn); font: 500 var(--fs-12)/1 var(--font-sans); }
+
+.stays-note { margin: 0; font-size: var(--fs-14); color: var(--muted); }
+@media (max-width: 899px) { .saved { display: none; } }
+/* The portfolio bar carries "Preview in new tab" on top of the CV bar's
+   controls, so its save status hides earlier to leave the portfolio-name
+   input room at 1024px. */
+@media (max-width: 1279px) { .pf-app-bar .saved { display: none; } }
+@media (max-width: 767px) { .doc-name { display: none; } }
+@media (max-width: 639px) {
+  .app-bar-inner { padding-inline: var(--s-3); gap: var(--s-1); }
+  .app-bar-actions { gap: var(--s-1); }
+  .app-bar .wordmark { display: none; }
+  .mode-switch .seg-btn { padding-inline: var(--s-2); }
+  .pdf-label { display: none; }
+  .pdf-btn { width: var(--hit); padding: 0; }
+  /* At 390px the theme toggle lives in the ⋯ menu instead — the ⋯ menu
+     carries it at every width, so nothing is lost. */
+  .app-bar .theme-toggle { display: none; }
+}
+
+/* ---------- Main workspace ---------- */
+.editor-main { max-width: 90rem; padding-block: var(--s-5) var(--s-8); display: grid; gap: var(--s-4); outline: none; }
+/* When the properties panel is docked the editor widens past its 90rem cap,
+   or the four columns would still squeeze the preview at any viewport (the
+   wrap, not the viewport, is the constraint). */
+.editor-main:has(.workspace.has-props) { max-width: 110rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
+.editor-card { padding: var(--s-5); min-width: 0; }
+.panel-title { margin-bottom: var(--s-5); }
+
+/* Form header: title + reorder buttons (see editor.ts — the rail is too
+   narrow for label + up + down + eye, so the move buttons live here). */
+.form-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-5);
+}
+
+.form-head .panel-title {
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Slim dismissible checklist: lives in the left rail, not a full-width card. */
+.checklist { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-3) var(--s-4); }
+.checklist-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.file-btn { cursor: pointer; }
+.file-btn:focus-within { outline: 2px solid var(--focus, var(--ink)); outline-offset: 2px; }
+.checklist-head h3 { margin: 0; font-size: var(--fs-16); }
+.checklist-items { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: var(--s-1); }
+.checklist-items li { display: flex; align-items: center; gap: var(--s-2); min-height: 2rem; font-size: var(--fs-14); }
+.checklist-items .muted { margin-left: auto; font-size: var(--fs-12); }
+.checklist-items .is-done > span:nth-child(2) { color: var(--muted); text-decoration: line-through; }
+
+.segmented { display: inline-flex; padding: 4px; gap: 2px; background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r-input); justify-self: start; max-width: 100%; overflow-x: auto; }
+/* The mode segmented control above the centre column: one row, never wraps. */
+.workspace-centre > .segmented { display: flex; flex-wrap: nowrap; margin-bottom: var(--s-3); }
+.workspace-centre > .segmented .seg-btn { flex: 1 0 auto; }
+.seg-btn { min-height: var(--hit); padding: 0 var(--s-4); border: 0; border-radius: var(--r-input); background: transparent; color: var(--ink); font: 500 var(--fs-14)/1 var(--font-sans); cursor: pointer; white-space: nowrap; transition: background-color var(--dur) var(--ease); }
+.seg-btn:hover { background: var(--line); }
+.seg-btn[aria-pressed="true"], .seg-btn[aria-selected="true"] { background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong), var(--shadow); font-weight: 600; }
+
+.workspace { display: grid; grid-template-columns: 15rem minmax(0, 35rem) minmax(0, 1fr); gap: var(--s-5); align-items: start; overflow-anchor: none; }
+.app-rail, .workspace-centre { min-width: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+/* The rail's section list is a plain list, not a card inside a card. */
+.app-rail .section-list { border: 0; background: transparent; padding: 0; gap: var(--s-2); }
+.app-rail .section-list > h2 { font: 600 0.9375rem/1.3 var(--font-sans); margin: 0; }
+/* Sticky preview: never scrolls away, fits the viewport height, scrolls inside. */
+.workspace-right { position: sticky; top: 4.25rem; max-height: calc(100vh - 5rem); min-width: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.preview-head { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+/* The tabs never shrink below their content: at 390px a squeezed
+   right-tabs let its buttons overflow visibly under the zoom control
+   ("ATS view" hidden behind "100%"). With max-content the zoom wraps to
+   a second row instead. */
+.preview-head .right-tabs { flex: 1; min-width: max-content; }
+.preview-scroll { overflow-y: auto; min-height: 0; flex: 1; }
+.right-tabs { display: inline-flex; padding: 4px; gap: 2px; background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r-input); }
+@media (max-width: 1279px) {
+  .workspace { grid-template-columns: 15rem minmax(0, 1fr); }
+  .workspace-right { grid-column: 1 / -1; position: static; max-height: none; }
+  .preview-scroll { overflow: visible; }
+}
+@media (max-width: 899px) {
+  .workspace { grid-template-columns: 1fr; }
+  .app-rail { display: none; }
+  .workspace.mobile-show-edit .workspace-right { display: none; }
+  .workspace.mobile-show-preview .workspace-centre { display: none; }
+}
+
+/* ---------- Forms ---------- */
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--s-3); }
+@media (max-width: 639px) { .row-2, .row-3 { grid-template-columns: 1fr; gap: 0; } }
+.note-line { margin: var(--s-2) 0 0; }
+.note { max-width: none; display: flex; align-items: flex-start; gap: var(--s-3); padding: var(--s-3) var(--s-4); background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r-input); font-size: var(--fs-14); }
+.note .icon { margin-top: 0.2em; color: var(--muted); }
+
+.entry-card { border: 1px solid var(--line-strong); border-radius: var(--r-card); margin-bottom: var(--s-3); background: var(--surface); }
+.entry-head { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: var(--s-1) var(--s-2) var(--s-1) var(--s-1); }
+.entry-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s-2); min-height: var(--hit); padding: 0 var(--s-3); border: 0; background: none; font: 600 var(--fs-16)/1.3 var(--font-sans); color: var(--ink); text-align: left; cursor: pointer; border-radius: var(--r-input); }
+.entry-toggle .icon { transition: transform var(--dur) var(--ease); color: var(--muted); }
+.entry-toggle[aria-expanded="false"] .icon { transform: rotate(-90deg); }
+.entry-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entry-body { padding: var(--s-2) var(--s-4) var(--s-4); border-top: 1px solid var(--line); }
+.bullets h4 { margin: var(--s-2) 0 var(--s-2); }
+.bullet { margin-bottom: var(--s-3); }
+.bullet-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2); align-items: start; }
+.bullet-actions { display: flex; align-items: center; gap: var(--s-1); }
+@media (max-width: 639px) { .bullet-row { grid-template-columns: 1fr; } }
+.slot:empty { display: none; }
+.slot { margin-top: var(--s-3); }
+
+.empty-state { text-align: left; padding: var(--s-5); border: 1px dashed var(--line-strong); border-radius: var(--r-card); background: var(--sunk); }
+.empty-state h3 { margin: 0 0 var(--s-2); }
+.empty-state p { margin-bottom: var(--s-3); }
+.inline-error { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--s-3); padding: var(--s-3) var(--s-4); background: var(--warn-bg); border: 1px solid var(--warn); border-radius: var(--r-input); color: var(--warn-ink); }
+.inline-error p { flex: 1 1 14rem; margin: 0; color: var(--warn-ink); font-size: var(--fs-14); }
+.inline-error .icon { margin-top: 0.15em; color: var(--warn-ink); }
+.error-text { color: var(--warn-ink); font-size: var(--fs-14); }
+.confirm-box { margin-top: var(--s-3); padding: var(--s-3) var(--s-4); background: var(--warn-bg); border: 1px solid var(--warn); border-radius: var(--r-input); }
+.confirm-box p { color: var(--warn-ink); font-size: var(--fs-14); }
+.row { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin: var(--s-3) 0; }
+.sheet-h { margin: var(--s-5) 0 var(--s-2); }
+
+/* ---------- Suggestion card ---------- */
+.suggestion { border: 1px solid var(--line-strong); border-radius: var(--r-card); padding: var(--s-4); background: var(--surface); box-shadow: var(--shadow); display: grid; gap: var(--s-3); }
+.suggestion > * { margin: 0; }
+.suggestion-head { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.info-btn { width: 2.25rem; min-height: 2.25rem; }
+.suggestion-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.diff { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.diff h4 { margin: 0 0 var(--s-1); }
+.diff p { margin: 0; font-size: var(--fs-16); }
+.old { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+.new { color: var(--ink); font-weight: 500; }
+@media (max-width: 639px) { .diff { grid-template-columns: 1fr; } }
+.warnings { padding-left: 1.2rem; color: var(--warn-ink); font-size: var(--fs-14); }
+.warnings li { color: var(--warn-ink); }
+.plain { margin: 0; padding-left: 1.2rem; }
+
+/* ---------- Tailor ---------- */
+.coverage { margin-top: var(--s-5); display: grid; gap: var(--s-4); }
+.kw-group h4 { margin: 0 0 var(--s-2); }
+
+/* ---------- ATS view ---------- */
+.ats { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-5); min-width: 0; }
+.ats-score { margin: var(--s-3) 0; }
+.ats-checks { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
+.ats-check { display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--s-3); align-items: start; }
+.ats-check p { margin: 0; }
+.ats-check.pass .ats-icon { color: var(--brand); }
+.ats-check.warn .ats-icon { color: var(--warn-ink); }
+.ats-h { margin: var(--s-5) 0 var(--s-2); }
+.ats-text { white-space: pre-wrap; word-break: break-word; font: 400 var(--fs-12)/1.6 var(--font-mono); color: var(--ink); background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r-input); padding: var(--s-3); margin: 0; }
+mark.odd { background: var(--warn-bg); color: var(--warn-ink); outline: 1px solid var(--warn); border-radius: 2px; }
+
+/* ---------- Paper (CV preview) ---------- */
+.paper { background: #ffffff; color: #111111; border: 1px solid var(--line-strong); border-radius: 4px; padding: var(--s-6) 2.25rem; min-height: 28rem; font-family: Helvetica, Arial, sans-serif; font-size: 0.85rem; line-height: 1.5; box-shadow: var(--shadow); }
+.paper h1 { font-family: Helvetica, Arial, sans-serif; font-size: 1.5rem; line-height: 1.2; letter-spacing: 0; margin: 0; color: #111111; }
+.paper h2 { font-family: Helvetica, Arial, sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #222222; padding-bottom: 2px; margin: 1rem 0 0.4rem; color: #111111; max-width: none; }
+.paper p, .paper li { color: #111111; }
+.paper .contact { color: #333333; margin: 0.2rem 0 0.5rem; max-width: none; }
+.paper ul { margin: 0.2rem 0 0.5rem; padding-left: 1.1rem; }
+.paper p { margin: 0.2rem 0; max-width: none; }
+.paper .entry { margin-bottom: 0.5rem; font-weight: 600; }
+.paper .empty { text-align: center; padding: 8rem var(--s-4); color: #4f565c; margin-inline: auto; }
+.empty { color: var(--muted); }
+@media (max-width: 639px) { .paper { padding: var(--s-4); } }
+
+/* ---------- Ledger timeline (side sheet) ---------- */
+.timeline { list-style: none; margin: var(--s-4) 0 0; padding: 0 0 0 var(--s-5); position: relative; display: grid; gap: var(--s-4); }
+.timeline::before { content: ""; position: absolute; left: 0.3rem; top: 0.5rem; bottom: 0.5rem; width: 1px; background: var(--line-strong); }
+.timeline-item { position: relative; }
+.timeline-dot { position: absolute; left: calc(-1 * var(--s-5)); top: 0.65rem; outline: 3px solid var(--surface); }
+.timeline-card { border: 1px solid var(--line); border-radius: var(--r-input); padding: var(--s-3) var(--s-4); background: var(--surface); }
+.timeline-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-bottom: var(--s-2); }
+.timeline-card p { margin: 0 0 var(--s-2); }
+.timeline .payload { margin-top: var(--s-2); font: 400 var(--fs-12)/1.6 var(--font-sans); padding: var(--s-3); white-space: pre-wrap; word-break: break-word; background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r-input); color: var(--ink); }
+.local-note { color: var(--muted); margin: 0; }
+.timeline .empty-state { margin-left: calc(-1 * var(--s-5)); }
+
+/* ---------- Print: only the CV ---------- */
+@media print {
+  :root { color-scheme: light; }
+  body { background: #ffffff; }
+  .app-bar, .app-rail, .checklist, .segmented, .editor-card, .preview-head, .bottom-tabs, .design-drawer, .stays-note, .ats, #panel-ats, .toasts, .sheet-root, .landing-view, .popover { display: none !important; }
+  .editor-main { display: block; padding: 0; max-width: none; }
+  .workspace { display: block; }
+  .paper { border: 0; box-shadow: none; padding: 0; min-height: 0; }
+  @page { margin: 16mm; }
+}
+
+.brand-btn { min-width: var(--hit); flex: none; white-space: nowrap; }
+
+/* ---------- Pass 4 Stage 7 — CV editor chrome ----------
+   Framer-editor chrome for the CV editor only: every rule here is scoped
+   under .editor-view (the CV editor root), so the landing page, the
+   templates page and the portfolio editor are untouched. The white CV
+   paper keeps its own design — nothing below recolours the paper or its
+   templates. Gold stays where it means "sent to AI" (ledger/payload
+   views); no template accent colour is introduced here. Button radius stays 8px and
+   section spacing stays 120px (both decided in earlier stages). */
+
+/* Hairline borders: the measurement is rgba(244,241,234,0.08) in dark,
+   which is --line. Inside the editor every --line-strong border (app bar,
+   cards, inputs, selects, entry cards, drawer) drops to that hairline. */
+.editor-view { --line-strong: var(--line); }
+
+/* Compact controls: 28–32px by default (2rem). The zoom control keeps its
+   32px buttons and the mobile tab bar keeps its 44px thumb targets. */
+.editor-view .btn { min-height: 2rem; }
+.editor-view .btn-sm { min-height: 2rem; }
+.editor-view .btn-icon { width: 2rem; min-height: 2rem; }
+.editor-view .info-btn { width: 2rem; min-height: 2rem; }
+.editor-view .chip { min-height: 2rem; }
+.editor-view input[type="text"], .editor-view input[type="email"], .editor-view input[type="tel"], .editor-view input[type="url"], .editor-view input[type="file"], .editor-view textarea { min-height: 2rem; }
+.editor-view .ui-select { min-height: 2rem; }
+.editor-view .seg-btn { min-height: 2rem; }
+.editor-view .design-seg-btn, .editor-view .design-accent-btn { min-height: 2rem; }
+.editor-view .ui-switch { min-height: 2rem; }
+.editor-view .doc-name { min-height: 2rem; }
+.editor-view .entry-toggle { min-height: 2rem; }
+.editor-view .zoom-control .seg-btn { min-height: 2rem; }
+.editor-view .bottom-tabs .seg-btn { min-height: var(--hit); }
+/* Side sheets are CV-only (privacy ledger, My data) but mount at the body,
+   outside .editor-view: their panel-header close button compacts too. */
+.sheet-head .btn-icon { width: 2rem; min-height: 2rem; }
+/* Coarse pointers get the 44px touch target back on every compact control. */
+@media (pointer: coarse) {
+  .editor-view .btn, .editor-view .btn-sm, .editor-view .btn-icon, .editor-view .info-btn, .editor-view .chip, .editor-view .seg-btn, .editor-view .design-seg-btn, .editor-view .design-accent-btn, .editor-view .ui-switch, .editor-view .doc-name, .editor-view .entry-toggle, .editor-view .section-row { min-height: var(--hit); }
+  .editor-view .btn-icon, .editor-view .info-btn { width: var(--hit); }
+  .editor-view input[type="text"], .editor-view input[type="email"], .editor-view input[type="tel"], .editor-view input[type="url"], .editor-view input[type="file"], .editor-view textarea, .editor-view .ui-select { min-height: var(--hit); }
+  .editor-view .design-photo-input::file-selector-button { min-height: var(--hit); }
+  .sheet-head .btn-icon { width: var(--hit); min-height: var(--hit); }
+}
+
+/* Darker canvas behind the white CV page — the Stage 2 hero frame
+   treatment (landing.css .demo-paper-wrap): dark theme only, a near-black
+   canvas darker than the panels, so the white page floats on it. Light
+   theme keeps its paper canvas. The paper itself is untouched. */
+.editor-view .preview-scroll { padding: var(--s-4); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-panel); }
+:root[data-theme="dark"] .editor-view .preview-scroll { background: #050505; }
+:root[data-theme="dark"] .editor-view .preview-scroll .paper { box-shadow: 0 24px 48px rgb(0 0 0 / 0.45); }
+
+/* Stage 1 put body copy at 60% (--muted) globally. In the editor that dims
+   the labels and helper text the user reads while typing, so editor form
+   text goes back to full ink. Headings were already full ink. The paper
+   keeps its own colours (see the .paper rules above); placeholders stay
+   muted, and done checklist items stay muted and struck through. */
+.editor-view .field > label, .editor-view .field-label, .editor-view .design-field > legend, .editor-view .design-field-title, .editor-view h4 { color: var(--ink); }
+.editor-view .section-list-hint, .editor-view .section-list-add-title, .editor-view .section-row-note, .editor-view .checklist-items li, .editor-view .checklist-items .muted, .editor-view .stays-note, .editor-view .ats-check p, .editor-view .ats > p.muted, .editor-view .ats-score, .editor-view .empty-state p, .editor-view .note-line, .editor-view .design-note { color: var(--ink); }

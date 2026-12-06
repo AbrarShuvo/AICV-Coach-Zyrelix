@@ -1,0 +1,17 @@
+/* Self-hosted fonts (bundled by Vite from @fontsource packages). No runtime network requests.
+   Inter Variable is the app grotesk (Framer uses Inter / Inter Display).
+   Fraunces stays ONLY for CV paper templates; Anton is kept for the one
+   Creative template that uses it on the paper. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/fraunces/latin-400.css";
+@import "@fontsource/fraunces/latin-400-italic.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource/anton/latin-400.css";
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
